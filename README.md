@@ -82,6 +82,18 @@ There are 137 individually selectable targets: 66 original muscle-source polygon
 
 Total added runtime weight, including HTML/CSS/SW growth: **260,072 bytes** (below 400,000-byte target and 600,000-byte cap). Documentation and development tests are excluded from runtime weight.
 
+### Stage 4 checkpoint diagram sources
+
+- **Checkpoint model:** the NASM overhead squat assessment checkpoint model (feet, knees, LPHC, shoulders, head), extended to the other five Movement Snapshot moves. NASM is named here as the content model only; it is not a credential claim, and no NASM material is reproduced.
+- **Quick-win fixes:** *Elite Consultation System* (Robin Winters / Live Fit), Stage 4 — the working draft this app is built from.
+- **Diagrams:** original schematic line figures drawn for this app, bundled in `diagrams.js`; no external artwork or runtime references. The numbered markers on each diagram key to the fault list on the same card.
+
+| New file | Purpose / license | Bytes |
+| --- | --- | ---: |
+| diagrams.js | Authored checkpoint data, SVG figures and fault copy | 17155 |
+| diagrams-ui.js | Authored vanilla JS card controller | 5644 |
+
+
 ### MIT notices
 
 react-body-highlighter:

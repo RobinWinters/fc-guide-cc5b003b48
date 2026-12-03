@@ -18,6 +18,8 @@
   <script src="app.js" defer></script>
   <script src="anatomy.js" defer></script>
   <script src="anatomy-ui.js" defer></script>
+  <script src="diagrams.js" defer></script>
+  <script src="diagrams-ui.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -61,6 +63,16 @@
         <section id="anatomy-detail" aria-live="polite" aria-atomic="true"><h3 id="anatomy-name">Choose a region.</h3><p id="anatomy-function"></p><p class="eyebrow">FC NOTE</p><p id="anatomy-note"></p></section>
       </div>
     </div>
+  </dialog>
+  <dialog id="diagrams" aria-labelledby="diagrams-title">
+    <div class="dialog-top"><h2 id="diagrams-title">Checkpoints</h2><button id="close-diagrams" type="button" class="quiet">Close</button></div>
+    <p class="eyebrow">STAGE 4 — MOVEMENT SNAPSHOT</p>
+    <div id="diagrams-views" class="anatomy-controls" role="group" aria-label="Diagram view"></div>
+    <div id="diagrams-stage"></div>
+    <p class="eyebrow">CHECKPOINTS</p>
+    <ul id="diagrams-checkpoints" class="diagram-checks"></ul>
+    <p class="eyebrow">COMMON FAULTS</p>
+    <div id="diagrams-faults"></div>
   </dialog>
   <noscript><p class="notice">Enable JavaScript to run the consultation and save answers on this device.</p></noscript>
 </body>
