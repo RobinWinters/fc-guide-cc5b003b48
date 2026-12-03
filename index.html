@@ -16,12 +16,14 @@
   <link rel="stylesheet" href="styles.css">
   <script src="content.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="anatomy.js" defer></script>
+  <script src="anatomy-ui.js" defer></script>
 </head>
 <body>
   <header class="topbar">
     <div class="progress-heading"><span id="stage-label"></span><span id="step-label"></span></div>
     <progress id="progress" max="58" value="1" aria-label="Consultation progress"></progress>
-    <div class="header-controls"><div id="timer-card" class="timer-card" aria-label="Stage timer"><output id="timer">00:00</output><button id="timer-toggle" type="button">Start</button><button id="timer-reset" type="button" aria-label="Reset stage timer">Reset</button><span id="remaining" class="sr-only"></span></div><button id="help" type="button" class="quiet">Objection help ↗</button></div>
+    <div class="header-controls"><div id="timer-card" class="timer-card" aria-label="Stage timer"><output id="timer">00:00</output><button id="timer-toggle" type="button">Start</button><button id="timer-reset" type="button" aria-label="Reset stage timer">Reset</button><span id="remaining" class="sr-only"></span></div><button id="open-anatomy" type="button" class="quiet" data-open-anatomy>Anatomy</button><button id="help" type="button" class="quiet">Objection help ↗</button></div>
   </header>
   <div id="storage-warning" class="notice" role="alert" hidden></div>
   <main id="main">
@@ -31,7 +33,7 @@
       <p id="stage-number" aria-hidden="true"></p>
       <h1 id="stage-title" tabindex="-1"></h1>
       <p id="stage-budget"></p>
-      <div id="start-content"><p class="eyebrow">ROBIN / LIVE FIT GYM</p><p class="start-copy">One conversation.<br>One step at a time.</p><p class="privacy">Answers stay in this browser, on this device.</p><p id="offline-status" class="hint"></p></div>
+      <div id="start-content"><p class="eyebrow">ROBIN / LIVE FIT GYM</p><p class="start-copy">One conversation.<br>One step at a time.</p><p class="privacy">Answers stay in this browser, on this device.</p><button id="start-anatomy" type="button" class="quiet" data-open-anatomy>Anatomy reference ↗</button><p id="offline-status" class="hint"></p></div>
       <div id="prompts"></div>
       <form id="answers" autocomplete="off"><div id="fields"></div></form>
       <section id="summary-section" aria-labelledby="summary-heading" hidden>
@@ -47,6 +49,19 @@
   <nav class="navigation" aria-label="Consultation navigation"><button id="back" class="quiet" type="button">← Back</button><span id="save-status" role="status" class="sr-only">Starting…</span><button id="next" type="button">Continue →</button></nav>
   <dialog id="objections" aria-labelledby="objection-title"><div class="dialog-top"><h2 id="objection-title">Objection help</h2><button id="close-help" type="button" class="quiet">Close</button></div><p>Acknowledge → Isolate → Answer → Ask once. Never argue or pressure.</p><div id="cards"></div></dialog>
   <dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Start a new consultation?</h2><p>This removes this client’s answers and all stage timers from this browser. Copy the summary first if you need it.</p><div class="reset-actions"><button id="cancel-reset" class="quiet" type="button">Keep current</button><button id="confirm-reset" type="button">Clear and start</button></div></dialog>
+  <dialog id="anatomy" aria-labelledby="anatomy-title">
+    <div class="dialog-top"><h2 id="anatomy-title">Anatomy</h2><button id="close-anatomy" type="button" class="quiet">Close</button></div>
+    <p class="eyebrow">MOVEMENT REFERENCE</p>
+    <div class="anatomy-controls" role="group" aria-label="Body view"><button type="button" data-view="front" aria-pressed="true">Front</button><button type="button" data-view="back" aria-pressed="false">Back</button></div>
+    <div class="anatomy-controls" role="group" aria-label="Anatomy layer"><button type="button" data-layer="muscles" aria-pressed="true">Muscles</button><button type="button" data-layer="bones" aria-pressed="false">Bones</button><button type="button" data-layer="joints" aria-pressed="false">Joints</button></div>
+    <p class="hint">Tap a region. Left / right belong to the person shown.</p>
+    <div class="anatomy-layout">
+      <svg id="anatomy-map" role="group" aria-label="Body map"></svg>
+      <div class="anatomy-info"><label for="anatomy-part">Choose a part</label><select id="anatomy-part"></select>
+        <section id="anatomy-detail" aria-live="polite" aria-atomic="true"><h3 id="anatomy-name">Choose a region.</h3><p id="anatomy-function"></p><p class="eyebrow">FC NOTE</p><p id="anatomy-note"></p></section>
+      </div>
+    </div>
+  </dialog>
   <noscript><p class="notice">Enable JavaScript to run the consultation and save answers on this device.</p></noscript>
 </body>
 </html>

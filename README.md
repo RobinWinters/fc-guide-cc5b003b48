@@ -1,4 +1,4 @@
-# Live Fit consultation · v2
+# Live Fit consultation · v3
 
 A local-first, 58-screen consultation: start → eight stage intros and their micro-steps → plain-text summary. No build, account, analytics, external runtime libraries, or automatic sending. Serve this folder over HTTPS for PWA installation, or open index.html directly for local-file use.
 
@@ -14,7 +14,7 @@ Objection help is available on every screen. All original cards and scripts rema
 
 ## Offline and installation
 
-The manifest and all three icons retain their v1 function and bytes. Add the HTTPS site to the iPhone Home Screen through Safari’s Share menu. The service worker precaches all app assets and all nine photos in `live-fit-fc-static-v2`. Wait for the offline-ready message on the start screen before disconnecting. Runtime resources are local; restrictive CSP includes `img-src 'self'`. Documentation attribution links below are not runtime requests.
+The manifest and all three icons retain their v1 function and bytes. Add the HTTPS site to the iPhone Home Screen through Safari’s Share menu. The service worker precaches all app assets and all nine photos in `live-fit-fc-static-v3`. Wait for the offline-ready message on the start screen before disconnecting. Runtime resources are local; restrictive CSP includes `img-src 'self'`. Documentation attribution links below are not runtime requests.
 
 ## Photography
 
@@ -55,3 +55,87 @@ PYTHONPATH="$PWD/.v2-work/vendor" PLAYWRIGHT_BROWSERS_PATH="$PWD/.v2-work/browse
 ```
 
 The tests use ephemeral loopback ports and isolated browser contexts; they do not access existing client records. See `../V2-RESULT.md` for observed results and deployment evidence. Real iPhone hardware/Safari Home Screen installation is not exercised by these automated browser tests.
+
+
+## Anatomy reference · v3
+
+Open **Anatomy** in the header on any of the 58 screens, or **Anatomy reference** on the start screen. Close or Escape returns to the same mounted consultation screen, scroll position and opener. No consultation save or timer operation happens when using the reference; running stage clocks continue normally. View, layer and selected part exist only in memory. The existing localStorage key, answers, source content and summary builder are unchanged.
+
+Front / Back and Muscles / Bones / Joints select six views. Tap a region, focus it and press Enter/Space, or use the native Choose a part list (the accessible alternative for small regions). Selection turns orange and brings the name, function and FC note into view. Side labels refer to the person shown. Region zones are approximate landmarks, not individual bone outlines. Bones/joints appear on the view where they can be seen: scapula and spine on the back, patella and jaw on the front; sacroiliac on the back. All 14 specified bone groups and 10 joint groups are covered. Notes describe movement observations only.
+
+There are 137 individually selectable targets: 66 original muscle-source polygons, two authored outer-hip regions, 41 bone zones and 28 joint zones. The pinned upstream source actually contains 22 slugs, including head, knees and separate soleus entries, rather than the estimate of 19. All 22 are covered. Source head/knee areas are explicitly named as regions. Rectus femoris, vastus medialis/lateralis and outer/medial hamstrings are named where the geometry separates them. The source's `abductors` polygons sit on the inner thigh; their displayed name is corrected to adductors, with separate authored outer-hip abductor zones. Front lower-leg polygons are labeled by the region shown rather than treating the whole shin as calf. Geometry remains verbatim for all 66 source polygons; the posterior view extends to 2200 to include the source's soleus tips.
+
+### Anatomy credits and sources
+
+- **react-body-highlighter**, © 2020 GV79 / giavinh79, MIT. Extracted only `src/assets/index.ts` polygon coordinates and slug metadata at commit `28035c2c11d49038026e5c7e038c623f331edb60`: [source](https://github.com/giavinh79/react-body-highlighter/tree/28035c2c11d49038026e5c7e038c623f331edb60). No React or runtime dependency included. Its README credits [react-native-body-highlighter](https://github.com/HichamELBSI/react-native-body-highlighter), also MIT; both notices are reproduced below.
+- **LadyofHats (Mariana Ruiz Villarreal)**, public domain: [Human skeleton front en.svg](https://commons.wikimedia.org/wiki/File:Human_skeleton_front_en.svg) and [Human skeleton back en.svg](https://commons.wikimedia.org/wiki/File:Human_skeleton_back_en.svg). Downloads: [front original](https://upload.wikimedia.org/wikipedia/commons/c/ca/Human_skeleton_front_en.svg), [back original](https://upload.wikimedia.org/wikipedia/commons/4/4e/Human_skeleton_back_en.svg). Only the skeleton groups are retained; text, outlined labels, callouts, background and metadata removed. Converted to grayscale; minor low-contrast shading removed, geometry optimized with SVGO at one decimal place. Original art and app-drawn zones share original skeleton coordinates; both views use the same map viewBox.
+- **Mikael Häggström**, public-domain Gray's Anatomy collages: [Muscles anterior labeled](https://commons.wikimedia.org/wiki/File:Muscles_anterior_labeled.png) and [Muscle posterior labeled](https://commons.wikimedia.org/wiki/File:Muscle_posterior_labeled.png). Used for visual cross-checking of names and placement, not shipped. The posterior filename is singular `Muscle` on Commons.
+- Overlay zones, plain-language functions and Movement Snapshot notes were authored for this app. Asset source links are documentation only; all runtime assets are bundled and precached. The SVG namespace identifier is an XML identifier, not a network resource.
+
+| New file | Purpose / license | Bytes |
+| --- | --- | ---: |
+| anatomy.js | MIT polygon data; authored regions and copy | 38467 |
+| anatomy-ui.js | Authored vanilla JS reference controller | 4068 |
+| img/anatomy-front.svg | LadyofHats; public domain, adapted | 107128 |
+| img/anatomy-back.svg | LadyofHats; public domain, adapted | 106368 |
+| test_anatomy.py | Development-only acceptance; not deployed | 10630 |
+
+Total added runtime weight, including HTML/CSS/SW growth: **260,072 bytes** (below 400,000-byte target and 600,000-byte cap). Documentation and development tests are excluded from runtime weight.
+
+### MIT notices
+
+react-body-highlighter:
+
+```text
+MIT License
+
+Copyright (c) 2020 GV79
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+Upstream react-native-body-highlighter:
+
+```text
+MIT License
+
+Copyright (c) 2022 ELABBASSI Hicham
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### Anatomy acceptance
+
+Run `python3 app/test_app.py`, `python3 app/test_mobile.py`, and `python3 app/test_anatomy.py` from the parent workdir with Playwright installed into `.v2-work/vendor` and Chromium/WebKit into `.v2-work/browsers`, as for v2. Both original test files remain byte-for-byte unchanged. The v2 cache assertion remains satisfied by the explicit upgrade comment in `sw.js`; the new suite asserts the active cache is v3. Use `ANATOMY_BASE_URL=https://robinwinters.github.io/fc-guide-cc5b003b48/ python3 app/test_anatomy.py` to repeat the browser checks directly against Pages. Source checks always inspect canonical `app/` files. Browser tests cover all targets and six views at both 320px/390px in both engines, state/storage isolation across all 58 screens, touch/keyboard/list selection, privacy, offline reload, cache membership, CSP and external requests. Screenshot capture preserves caret styling to avoid Playwright's injected inline stylesheet under the strict CSP.
