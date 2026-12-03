@@ -1,6 +1,6 @@
 'use strict';
-const CACHE = 'live-fit-fc-static-v1';
-const FILES = ['index.html','styles.css','content.js','app.js','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png'];
+const CACHE = 'live-fit-fc-static-v2';
+const FILES = ['index.html','styles.css','content.js','app.js','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','img/start.jpg','img/stage-1.jpg','img/stage-2.jpg','img/stage-3.jpg','img/stage-4.jpg','img/stage-5.jpg','img/stage-6.jpg','img/stage-7.jpg','img/stage-8.jpg'];
 const assets = FILES.map(file => new URL(file, self.registration.scope).href);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(assets)).then(() => self.skipWaiting()));

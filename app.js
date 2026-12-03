@@ -1,10 +1,13 @@
 'use strict';
 const KEY = 'live-fit-fc-v1';
 const $ = id => document.getElementById(id);
-const allFields = new Map(STAGES.flatMap(stage => stage.fields).map(field => [field.id, field]));
+const allFields = new Map();
+for (const stage of STAGES) for (const field of stage.fields) {
+  if (!allFields.has(field.id)) allFields.set(field.id, field);
+}
 let storageBlocked = false;
 let storageMessage = '';
-const blankState = () => ({version: 1, stage: 0, answers: {}, timers: STAGES.map(() => ({elapsed: 0, started: null}))});
+const blankState = () => ({version: 1, stage: 0, screen: 0, answers: {}, timers: STAGES.map(() => ({elapsed: 0, started: null}))});
 function load() {
   const fresh = blankState();
   try {
@@ -13,6 +16,8 @@ function load() {
     const saved = JSON.parse(raw);
     if (!saved || saved.version !== 1 || !Number.isInteger(saved.stage) || saved.stage < 0 || saved.stage >= STAGES.length || !saved.answers || typeof saved.answers !== 'object' || !Array.isArray(saved.timers) || saved.timers.length !== 8) throw Error('Invalid record');
     fresh.stage = saved.stage;
+    fresh.screen = Number.isInteger(saved.screen) && saved.screen >= 0 && saved.screen < FLOW.length
+      ? saved.screen : FLOW.findIndex(screen => screen.stage === saved.stage);
     for (const [key, value] of Object.entries(saved.answers)) {
       const field = allFields.get(key);
       if (!field || typeof value !== 'string') continue;
@@ -62,21 +67,22 @@ function renderBlocks(container, blocks) {
     const card = node('div', undefined, 'script-card');
     card.append(node('h2', block.title));
     // Plain text only. Client answers never become HTML.
-    card.append(node(block.kind === 'quote' ? 'blockquote' : 'p', block.text.replace(/\*\*/g, '')));
+    card.append(node(block.kind === 'quote' ? 'blockquote' : 'p', block.text));
     if (block.kind === 'editorial') card.append(node('p', 'App recording note', 'source-note'));
     container.append(card);
   }
 }
 function renderFields() {
   $('fields').replaceChildren();
-  for (const field of STAGES[state.stage].fields) {
+  for (const id of FLOW[state.screen].fields) {
+    const field = allFields.get(id);
     const wrapper = node('div', undefined, 'field');
     const label = node('label', field.label);
     label.htmlFor = field.id;
     let input;
     if (field.type === 'textarea') {
       input = node('textarea');
-      input.rows = 3;
+      input.rows = 4;
     } else if (field.type === 'select') {
       input = node('select');
       const empty = node('option', 'Not recorded');
@@ -158,7 +164,7 @@ function makeSummary() {
   ].join('\n\n');
 }
 function updateSummary() {
-  if (state.stage !== 7) return;
+  if (FLOW[state.screen].type !== 'summary') return;
   $('summary').value = makeSummary();
   const required = ['name','date','goal','milestone','milestoneDate','findings','program','frequency','window','behaviors','ifThen1','ifThen2','package','price','terms','decision','nextStep'];
   if (state.answers.decision === 'Yes') required.push('firstSession','sessions');
@@ -167,44 +173,74 @@ function updateSummary() {
   $('summary-gaps').textContent = missing.length ? `${missing.length} core answer${missing.length === 1 ? '' : 's'} not recorded. Review the marked fields in the draft.` : 'Core summary fields are filled. Review the wording and dates before sharing.';
 }
 function render(focus = false) {
-  const stage = STAGES[state.stage];
-  $('step-label').textContent = `Step ${state.stage + 1} of 8`;
-  $('nav-count').textContent = `${state.stage + 1} / 8`;
-  $('client-label').textContent = state.answers.name || 'New client';
-  $('progress').value = state.stage + 1;
-  $('stage-title').textContent = stage.name;
-  $('stage-budget').textContent = stage.minutes === null ? 'Time budget: same evening · no minute budget specified in the draft' : `Time budget: ${stage.minutes} minutes`;
+  const screen = FLOW[state.screen];
+  const stage = screen.stage === null ? null : STAGES[screen.stage];
+  const hero = screen.type === 'intro' || screen.type === 'start';
+  document.body.classList.toggle('hero-screen', hero);
+  $('step-label').textContent = `Step ${state.screen + 1} of ${FLOW.length}`;
+  $('stage-label').textContent = stage ? stage.name : screen.type === 'start' ? 'LIVE FIT / CONSULTATION' : 'CONSULTATION / COMPLETE';
+  $('progress').max = FLOW.length;
+  $('progress').value = state.screen + 1;
+  $('timer-card').hidden = !stage;
+  $('hero-image').hidden = !hero;
+  if (hero) $('hero-image').src = screen.image;
+  $('stage-number').hidden = screen.type !== 'intro';
+  $('stage-number').textContent = stage ? String(screen.stage + 1).padStart(2,'0') : '';
+  $('stage-title').textContent = screen.type === 'start' ? 'A stronger\nstarting point.' : screen.type === 'intro' ? stage.name : screen.type === 'summary' ? 'The next chapter.' : '';
+  $('stage-title').hidden = !hero && screen.type !== 'summary';
+  $('stage-budget').hidden = screen.type !== 'intro';
+  $('stage-budget').textContent = stage ? `${stage.minutes === null ? 'SAME EVENING' : stage.minutes + ' MINUTES'} / ${STAGE_PURPOSES[screen.stage]}` : '';
+  $('start-content').hidden = screen.type !== 'start';
   $('prompts').replaceChildren();
-  if (state.stage === 3 && (state.answers.readiness !== 'Completed; gym requirements met' || state.answers.movementConsent !== 'Yes')) {
-    $('prompts').append(node('p', 'Before movement: confirm the gym’s readiness requirements and the client’s agreement. Record a deferred or skipped snapshot when needed. This app does not determine readiness.', 'notice'));
-  }
-  renderBlocks($('prompts'), stage.blocks);
-  $('prompts').append(node('p', 'Prompts adapted from the supplied consultation draft. Brackets are placeholders to resolve with the client.', 'source-note'));
+  if (stage) renderBlocks($('prompts'), screen.blocks.map(i => stage.blocks[i]));
+  $('prompts').className = hero ? 'intro-cues' : 'step-prompts';
+  // Notes remain supporting coach cues; quotations lead their capture screen.
+  [...$('prompts').children].forEach((card,i) => card.classList.toggle('coach-cue',stage.blocks[screen.blocks[i]].kind !== 'quote'));
   renderFields();
-  $('summary-section').hidden = state.stage !== 7;
-  $('back').disabled = state.stage === 0;
-  $('next').hidden = state.stage === 7;
+  $('summary-section').hidden = screen.type !== 'summary';
+  $('back').disabled = state.screen === 0;
+  $('next').hidden = screen.type === 'summary';
+  $('next').textContent = screen.type === 'start' ? 'Begin consultation ↗' : screen.type === 'intro' ? 'Let’s begin →' : 'Continue →';
+  $('new').hidden = screen.type !== 'start' && screen.type !== 'summary';
   $('copy-status').textContent = '';
-  renderTimer();
-  updateSummary();
+  renderTimer(); updateSummary();
+  $('stage').classList.remove('enter');
+  void $('stage').offsetWidth;
+  $('stage').classList.add('enter');
   if (focus) {
-    window.scrollTo(0, 0);
-    $('stage-title').focus({preventScroll:true});
+    window.scrollTo(0,0);
+    const target = $('stage-title').hidden ? $('step-focus') : $('stage-title');
+    target.focus({preventScroll:true});
   }
 }
 function navigate(delta) {
-  pause();
-  state.stage = Math.max(0, Math.min(7, state.stage + delta));
-  save();
-  render(true);
+  const next = Math.max(0, Math.min(FLOW.length-1, state.screen + delta));
+  const fromStage = FLOW[state.screen].stage;
+  const toStage = FLOW[next].stage;
+  if (fromStage !== toStage) {
+    pause();
+    if (toStage !== null) {
+      state.stage = toStage;
+      state.timers[toStage].started = Date.now();
+    }
+  }
+  state.screen = next;
+  save(); render(true);
 }
-$('answers').addEventListener('submit', event => event.preventDefault());
+$('answers').addEventListener('submit', event => { event.preventDefault(); navigate(1); });
+$('answers').addEventListener('keydown', event => {
+  if (event.key !== 'Enter' || event.isComposing || event.target.tagName === 'SELECT') return;
+  if (event.target.tagName === 'TEXTAREA' && !(event.metaKey || event.ctrlKey)) return;
+  event.preventDefault();
+  const inputs = [...$('fields').querySelectorAll('input,textarea,select')];
+  const next = inputs[inputs.indexOf(event.target)+1];
+  if (next) next.focus(); else navigate(1);
+});
 $('answers').addEventListener('input', event => {
   const key = event.target.name;
   if (!allFields.has(key)) return;
   state.answers[key] = event.target.value;
   save();
-  $('client-label').textContent = state.answers.name || 'New client';
   updateSummary();
   $('copy-status').textContent = '';
 });

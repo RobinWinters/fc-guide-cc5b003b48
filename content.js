@@ -653,3 +653,70 @@ const OBJECTIONS = [
     ]
   }
 ];
+
+
+// V2 flow. Each distinct answer ID has exactly one capture location.
+const STAGE_PURPOSES = [
+  'Set the agenda. Make room for the conversation.',
+  'Listen for the goal, the history, and the reason now.',
+  'Make the commitment concrete.',
+  'Observe. Coach one thing. Record what happened.',
+  'Turn the goal into a plan for the next two weeks.',
+  'Connect the plan to what the client told you.',
+  'Make one recommendation. Respect the decision.',
+  'Record the next step and prepare the written summary.'
+];
+const FLOW = [{type:'start', stage:null, fields:[], blocks:[], image:'img/start.jpg'}];
+function intro(stage, blocks=[]) {
+  FLOW.push({type:'intro', stage, fields:[], blocks, image:`img/stage-${stage+1}.jpg`});
+}
+function step(stage, fields=[], blocks=[]) {
+  FLOW.push({type:fields.length ? 'field' : 'prompt', stage, fields, blocks});
+}
+intro(0,[1]);
+step(0,['name','date']);
+step(0,['openAgreement'],[0]);
+step(0,['openNotes']);
+intro(1,[0]);
+step(1,['goal']);
+step(1,[],[1]);
+step(1,['history']);
+step(1,['obstacle']);
+step(1,['trigger','triggerDate']);
+step(1,['healthNotes']);
+step(1,['readiness']);
+step(1,['commitment','ten']);
+step(1,['discoveryConfirmed'],[2]);
+intro(2);
+step(2,['inaction'],[0]);
+step(2,['frequency','window'],[1,2]);
+step(2,['mechanism']);
+step(2,['realityResponse']);
+intro(3,[0]);
+step(3,['movementConsent']);
+for (const id of ['squat','hinge','split','push','ankle','carry']) step(3,[id]);
+step(3,['painFlags'],[2]);
+step(3,['quickWin'],[1]);
+step(3,['findings']);
+intro(4,[0]);
+step(4,['milestone','milestoneDate']);
+step(4,['behaviors']);
+step(4,['ifThen1'],[1]);
+step(4,['ifThen2']);
+step(4,['goalConfirmation']);
+intro(5,[1]);
+step(5,['program'],[0]);
+for (const id of ['schedule','accountability','retests','support','rationale','prescriptionResponse']) step(5,[id]);
+intro(6);
+step(6,['package','price','terms'],[0]);
+step(6,['decision'],[4]);
+step(6,['concern'],[3]);
+step(6,['sessions','firstSession'],[1]);
+step(6,[],[2]);
+step(6,['followupPermission','followup']);
+step(6,['nextStep']);
+intro(7,[0]);
+step(7,['summarySent']);
+step(7,['followup7'],[1]);
+step(7,['afterNotes'],[2]);
+FLOW.push({type:'summary', stage:null, fields:[], blocks:[]});
