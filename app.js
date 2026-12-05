@@ -72,6 +72,105 @@ function renderBlocks(container, blocks) {
     container.append(card);
   }
 }
+// Pre-loaded quick-tap answers. Chips write into the same answer record as
+// typing does, through the field's own input element and its input event, so
+// autosave, reload restore and the summary all see exactly the same text.
+// mode 'set': one tap replaces the value (single-answer text fields).
+// mode 'list': taps toggle items in a '; '-joined list.
+// mode 'add': taps append a phrase to free text; a phrase already present is
+// not added twice. Every chipped field keeps its normal text box for
+// anything the chips do not cover.
+const CHIPS = {
+  goal:{mode:'add',options:['Lose weight and keep it off','Get stronger','Build muscle and tone up','Feel better day to day','Move without pain','Train for an event','Feel confident in my clothes','Keep up with my kids or grandkids']},
+  history:{mode:'add',options:['Gym membership, stopped going','Personal trainer before','Group classes','Home workouts or videos','Sports background','Diets only, no training','Nothing structured yet','Stopped because of an injury']},
+  obstacle:{mode:'add',options:['Time and schedule','Motivation and consistency','Work','Family demands','Pain or an injury','Not knowing what to do','The gym feels intimidating','Food and habits']},
+  trigger:{mode:'add',options:["Doctor's advice or a health scare",'An upcoming event: wedding, trip or photos',"Clothes don't fit",'Tired of feeling like this','Saw a recent photo of myself','Keeping up with family','A fresh start']},
+  healthNotes:{mode:'list',options:['Nothing reported','Lower back pain','Knee pain','Shoulder pain','Neck pain','Hip pain','Previous surgery','Heart or blood pressure','Diabetes','Asthma','Takes daily medication','Cleared by a doctor to train']},
+  ten:{mode:'add',options:['More time','A clear plan','Someone holding me accountable','Less pain','Support at home','The cost sorted out','Proof that it works']},
+  discoveryConfirmed:{mode:'add',options:['Confirmed as stated','Corrections added below','Client asked to revisit a point']},
+  openNotes:{mode:'add',options:['No adjustments requested','Short on time today','Wants to skip measurements today']},
+  inaction:{mode:'add',options:['Still avoiding the stairs','Another summer feeling like this','The number still going the wrong way','Less energy for the family','More aches and stiffness']},
+  frequency:{mode:'set',options:['1x per week','2x per week','3x per week','2x coached + 1x on my own','3x coached + own training']},
+  window:{mode:'set',options:['12 weeks','6 months','12 weeks to start, then review','Ongoing']},
+  mechanism:{mode:'add',options:['Fixed session times in the calendar','Shorter sessions to start','Morning sessions before work','Check-ins between sessions','A home backup plan for busy weeks']},
+  realityResponse:{mode:'add',options:['Accepted as stated','Wants to start smaller','Concerned about soreness','Concerned about time','Wants to reconsider the frequency']},
+  squat:{mode:'add',options:['Heels stayed down','Heels lifted','Knees tracked over the toes','Knees caved in','Trunk leaned well forward','Arms dropped forward','Depth was limited','Smooth and controlled','Skipped']},
+  hinge:{mode:'add',options:['Dowel stayed in contact','Back rounded','Weight drifted away from the legs','Felt it in the hamstrings and glutes','Felt it mostly in the back','Hips moved back well','Skipped']},
+  split:{mode:'add',options:['Steady on both sides','Wobbly on the left','Wobbly on the right','Front knee tracked straight','Trunk stayed tall','Needed a hand support','Clear left-right difference','Skipped']},
+  push:{mode:'add',options:['Full push-up, controlled','Elevated push-up used','Hips sagged','Elbows flared wide','Partial range only','Strong, even press','Skipped']},
+  ankle:{mode:'add',options:['Left about 10 cm','Right about 10 cm','Left under 10 cm','Right under 10 cm','Heel lifted on the left','Heel lifted on the right','Even on both sides']},
+  carry:{mode:'add',options:['Grip held the full time','Grip gave out early','Trunk stayed tall and straight','Leaned away from the weight','Steady, even steps','Uneven steps','Skipped']},
+  painFlags:{mode:'list',options:['No pain reported','Pain reported, noted here','Stopped a check early','Skipped a check','Client declined a check']},
+  quickWin:{mode:'add',options:['Cue given, re-test improved','Cue given, no change','Setup changed, re-test improved','No quick win this time']},
+  findings:{mode:'add',options:['Ankle range limits squat depth','Single-leg control needs work','Hinge pattern needs coaching','Pressing strength is a good base','Grip and trunk strength are solid','A left-right difference to train']},
+  milestone:{mode:'add',options:['Train 2x a week for 12 straight weeks','Lose 5 lb','Lose 10 lb','Deadlift bodyweight','10 full push-ups','Walk 30 minutes without stopping']},
+  behaviors:{mode:'list',options:['Attend both booked sessions each week','A 10-minute walk after dinner','Protein at every meal','In bed by 10:30 pm','Gym clothes laid out the night before','Log food 5 days a week']},
+  ifThen1:{mode:'add',options:['If work runs late, then I train at 7 am instead','If I miss a session, then I rebook in the same week','If I am too tired, then I still come and do the short version','If I eat out, then I pick the protein and vegetables first']},
+  ifThen2:{mode:'add',options:['If work runs late, then I train at 7 am instead','If I miss a session, then I rebook in the same week','If I am too tired, then I still come and do the short version','If I eat out, then I pick the protein and vegetables first']},
+  goalConfirmation:{mode:'add',options:['Confirmed on read-back','Client adjusted the milestone','Client adjusted the timeline']},
+  program:{mode:'add',options:['Strength foundations block','Fat-loss block','Mobility and strength block','Return-to-training block','12-week progressive program']},
+  schedule:{mode:'list',options:['Mon and Thu','Tue and Fri','Mon, Wed and Fri','Weekday mornings','Weekday evenings','One weekend session']},
+  accountability:{mode:'list',options:['Weekly check-in message','Day-3 check-in after session 1','Re-tests every 4 weeks','Day-30 review','A shared session log']},
+  retests:{mode:'set',options:['Every 4 weeks','Week 4 and week 8','Day-30 and day-90 reviews']},
+  support:{mode:'list',options:['Nutrition guidance','Sleep routine support','A home mobility routine','A step target between sessions']},
+  rationale:{mode:'add',options:['Built around the goal they stated','Addresses the obstacle they named','Starts from the movement findings today','Fits the schedule they can actually keep']},
+  prescriptionResponse:{mode:'add',options:['Agreed','Excited','Hesitant about the cost','Hesitant about the time','Wants changes']},
+  package:{mode:'set',options:['12 sessions (1x a week, 12 weeks)','24 sessions (2x a week, 12 weeks)','36 sessions (3x a week, 12 weeks)','Monthly ongoing']},
+  terms:{mode:'add',options:['Paid in full','Split payments per gym policy','Includes the program and check-ins','Includes re-tests every 4 weeks']},
+  concern:{mode:'add',options:['Cost, the total','Cost, month to month','Needs to talk to a spouse or partner','Time','Wants to try on their own first','Needs time to think','No concern raised']},
+  sessions:{mode:'add',options:['Booked in the room for the first two weeks','First session within 72 hours','First session within 7 days']},
+  nextStep:{mode:'add',options:['First session booked','Summary sent tonight','Follow-up call agreed','Client decides by the follow-up date','No next step, client declined']},
+  afterNotes:{mode:'add',options:['Summary sent the same evening','Follow-up scheduled','Baseline booked for session 1']}
+};
+function chipPressed(field, input, option) {
+  const spec = CHIPS[field.id];
+  const current = input.value.trim();
+  if (spec.mode === 'set') return current === option;
+  if (spec.mode === 'list') return current.split(';').map(part => part.trim()).includes(option);
+  return current.includes(option);
+}
+function applyChip(field, input, option) {
+  const spec = CHIPS[field.id];
+  const current = input.value.trim();
+  let next;
+  if (spec.mode === 'set') {
+    next = option;
+  } else if (spec.mode === 'list') {
+    const parts = current ? current.split(';').map(part => part.trim()).filter(Boolean) : [];
+    const at = parts.indexOf(option);
+    if (at >= 0) parts.splice(at, 1); else parts.push(option);
+    next = parts.join('; ');
+  } else {
+    if (current.includes(option)) return;
+    next = current ? `${current} ${option}` : option;
+  }
+  input.value = next;
+  // Route through the field's own input event so the answer lands in the
+  // same record, autosave and summary path as typed text.
+  input.dispatchEvent(new Event('input', {bubbles: true}));
+}
+function renderChips(wrapper, field, input) {
+  const spec = CHIPS[field.id];
+  if (!spec) return;
+  const box = node('div', undefined, 'chips');
+  box.setAttribute('role', 'group');
+  box.setAttribute('aria-label', `Quick answers for ${field.label}`);
+  const caption = node('span', 'Quick tap', 'chips-label');
+  box.append(caption);
+  const buttons = [];
+  for (const option of spec.options) {
+    const chip = node('button', option, 'chip');
+    chip.type = 'button';
+    chip.setAttribute('aria-pressed', String(chipPressed(field, input, option)));
+    chip.addEventListener('click', () => {
+      applyChip(field, input, option);
+      for (const peer of buttons) peer.setAttribute('aria-pressed', String(chipPressed(field, input, peer.textContent)));
+    });
+    buttons.push(chip);
+    box.append(chip);
+  }
+  wrapper.append(box);
+}
 function renderFields() {
   $('fields').replaceChildren();
   for (const id of FLOW[state.screen].fields) {
@@ -101,6 +200,7 @@ function renderFields() {
     input.value = state.answers[field.id] || '';
     input.autocomplete = 'off';
     wrapper.append(label, input);
+    renderChips(wrapper, field, input);
     if (field.hint) {
       const hint = node('p', field.hint, 'hint');
       hint.id = field.id + '-hint';
@@ -197,6 +297,7 @@ function render(focus = false) {
   // Notes remain supporting coach cues; quotations lead their capture screen.
   [...$('prompts').children].forEach((card,i) => card.classList.toggle('coach-cue',stage.blocks[screen.blocks[i]].kind !== 'quote'));
   renderFields();
+  $('home').hidden = screen.type === 'start';
   $('summary-section').hidden = screen.type !== 'summary';
   $('back').disabled = state.screen === 0;
   $('next').hidden = screen.type === 'summary';
@@ -229,7 +330,7 @@ function navigate(delta) {
 }
 $('answers').addEventListener('submit', event => { event.preventDefault(); navigate(1); });
 $('answers').addEventListener('keydown', event => {
-  if (event.key !== 'Enter' || event.isComposing || event.target.tagName === 'SELECT') return;
+  if (event.key !== 'Enter' || event.isComposing || event.target.tagName === 'SELECT' || event.target.tagName === 'BUTTON') return;
   if (event.target.tagName === 'TEXTAREA' && !(event.metaKey || event.ctrlKey)) return;
   event.preventDefault();
   const inputs = [...$('fields').querySelectorAll('input,textarea,select')];
@@ -243,6 +344,13 @@ $('answers').addEventListener('input', event => {
   save();
   updateSummary();
   $('copy-status').textContent = '';
+});
+$('home').addEventListener('click', () => {
+  // Home never clears the record: answers and timers stay saved on device.
+  if (state.screen === 0) { window.scrollTo(0, 0); return; }
+  pause();
+  state.screen = 0;
+  save(); render(true);
 });
 $('back').addEventListener('click', () => navigate(-1));
 $('next').addEventListener('click', () => navigate(1));

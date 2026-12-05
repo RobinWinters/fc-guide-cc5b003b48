@@ -8,19 +8,36 @@
   const svgNS = map.namespaceURI;
   let view = 'front', layer = 'muscles', selected = '', opener, scroll;
   const parts = () => ANATOMY[layer][view];
+  const infoFor = part => (ANATOMY_INFO[layer] || {})[part.slug] || null;
   function svg(tag, attributes) {
     const el = document.createElementNS(svgNS, tag);
     for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
     return el;
   }
+  function setText(id, text) { document.getElementById(id).textContent = text; }
   function choose(id) {
     const part = parts().find(item => item.id === id);
     selected = part ? id : '';
     select.value = selected;
     for (const target of map.querySelectorAll('[data-part]')) target.setAttribute('aria-pressed', String(target.dataset.part === selected));
-    document.getElementById('anatomy-name').textContent = part ? part.name : 'Choose a region.';
-    document.getElementById('anatomy-function').textContent = part ? part.function : 'Tap the map or choose from the part list.';
-    document.getElementById('anatomy-note').textContent = part ? part.note : 'Front and back show the regions visible from that side.';
+    const info = part ? infoFor(part) : null;
+    setText('anatomy-name', part ? part.name : 'Choose a region.');
+    setText('anatomy-function', part ? part.function : 'Tap the map or choose from the part list.');
+    setText('anatomy-note', part ? part.note : 'Front and back show the regions visible from that side.');
+    setText('anatomy-tag-layer', part ? layer[0].toUpperCase() + layer.slice(1) : '');
+    setText('anatomy-tag-view', part ? (view === 'front' ? 'Front view' : 'Back view') : '');
+    setText('anatomy-desc', info ? info.desc : 'Pick any part on the map to see what it does, what clients often feel there, and what to watch for during the movement checks.');
+    setText('anatomy-feel', info ? info.feel : '');
+    setText('anatomy-look', info ? info.look : '');
+    const moves = document.getElementById('anatomy-moves');
+    moves.replaceChildren();
+    if (info) for (const move of info.moves) {
+      const tag = document.createElement('span');
+      tag.className = 'move-tag';
+      tag.textContent = move;
+      moves.append(tag);
+    }
+    detail.classList.toggle('has-part', Boolean(part));
     detail.classList.remove('enter');
     void detail.offsetWidth;
     detail.classList.add('enter');

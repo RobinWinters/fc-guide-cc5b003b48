@@ -25,7 +25,7 @@
   <header class="topbar">
     <div class="progress-heading"><span id="stage-label"></span><span id="step-label"></span></div>
     <progress id="progress" max="58" value="1" aria-label="Consultation progress"></progress>
-    <div class="header-controls"><div id="timer-card" class="timer-card" aria-label="Stage timer"><output id="timer">00:00</output><button id="timer-toggle" type="button">Start</button><button id="timer-reset" type="button" aria-label="Reset stage timer">Reset</button><span id="remaining" class="sr-only"></span></div><button id="open-anatomy" type="button" class="quiet" data-open-anatomy>Anatomy</button><button id="help" type="button" class="quiet">Objection help ↗</button></div>
+    <div class="header-controls"><button id="home" type="button" class="quiet" aria-label="Return to the home screen">Home</button><div id="timer-card" class="timer-card" aria-label="Stage timer"><output id="timer">00:00</output><button id="timer-toggle" type="button">Start</button><button id="timer-reset" type="button" aria-label="Reset stage timer">Reset</button><span id="remaining" class="sr-only"></span></div><button id="open-anatomy" type="button" class="quiet" data-open-anatomy>Anatomy</button><button id="help" type="button" class="quiet">Objection help ↗</button></div>
   </header>
   <div id="storage-warning" class="notice" role="alert" hidden></div>
   <main id="main">
@@ -60,7 +60,7 @@
     <div class="anatomy-layout">
       <svg id="anatomy-map" role="group" aria-label="Body map"></svg>
       <div class="anatomy-info"><label for="anatomy-part">Choose a part</label><select id="anatomy-part"></select>
-        <section id="anatomy-detail" aria-live="polite" aria-atomic="true"><h3 id="anatomy-name">Choose a region.</h3><p id="anatomy-function"></p><p class="eyebrow">FC NOTE</p><p id="anatomy-note"></p></section>
+        <section id="anatomy-detail" class="anatomy-card" aria-live="polite" aria-atomic="true"><p class="anatomy-tags"><span id="anatomy-tag-layer"></span><span id="anatomy-tag-view"></span></p><h3 id="anatomy-name">Choose a region.</h3><p id="anatomy-function" class="anatomy-function"></p><div class="anatomy-block"><p class="eyebrow">What it does</p><p id="anatomy-desc"></p></div><div class="anatomy-block part-only"><p class="eyebrow">What clients often feel</p><p id="anatomy-feel"></p></div><div class="anatomy-block part-only"><p class="eyebrow">What to look for</p><p id="anatomy-look"></p></div><div class="anatomy-block part-only"><p class="eyebrow">Movement Snapshot links</p><p id="anatomy-moves" class="anatomy-moves"></p></div><div class="anatomy-block"><p class="eyebrow">FC NOTE</p><p id="anatomy-note"></p></div></section>
       </div>
     </div>
   </dialog>
