@@ -189,8 +189,8 @@ const STAGES = [
     "minutes": 10,
     "blocks": [
       {
-        "title": "Six checks from the draft",
-        "text": "1. **Overhead squat** (bodyweight, arms up) — ankles, hips, trunk, shoulders in one look.\n2. **Hip hinge** (dowel or light kettlebell deadlift pattern) — can they load the hips and spare the back?\n3. **Split stance / reverse lunge** — single-leg control, left-right differences.\n4. **Push-up or elevated push** — pressing strength and trunk stiffness, scaled to their level.\n5. **Ankle knee-to-wall** — quick measured number, in centimeters, each side.\n6. **Carry or grip hold** (suitcase carry, moderate weight, 20–30 seconds) — grip, trunk, gait under load.",
+        "title": "Fourteen checks \u2014 the full movement screen",
+        "text": "1. **Overhead squat** (bodyweight, arms up) — ankles, hips, trunk, shoulders in one look.\n2. **Hip hinge** (dowel or light kettlebell deadlift pattern) — can they load the hips and spare the back?\n3. **Split stance / reverse lunge** — single-leg control, left-right differences.\n4. **Push-up or elevated push** — pressing strength and trunk stiffness, scaled to their level.\n5. **Ankle knee-to-wall** — quick measured number, in centimeters, each side.\n6. **Carry or grip hold** (suitcase carry, moderate weight, 20–30 seconds) — grip, trunk, gait under load.\n7. **Standing posture** \u2014 front, side and back resting alignment.\n8. **Single-leg balance / squat** \u2014 one-leg control and clean hold time.\n9. **Gait / walking** \u2014 stride, arm swing, trunk quietness.\n10. **Shoulder flexion / overhead reach** \u2014 how the reach is really earned.\n11. **Thoracic rotation** (seated) \u2014 upper-back turning, side to side.\n12. **Row pattern** \u2014 horizontal pull quality and symmetry.\n13. **Plank** \u2014 trunk endurance in clean seconds.\n14. **Hip mobility** \u2014 Thomas test and seated 90/90 rotation.",
         "kind": "note"
       },
       {
@@ -243,6 +243,46 @@ const STAGES = [
       {
         "id": "carry",
         "label": "Carry or grip hold",
+        "type": "textarea"
+      },
+      {
+        "id": "posture",
+        "label": "Standing posture",
+        "type": "textarea"
+      },
+      {
+        "id": "singleleg",
+        "label": "Single-leg balance / squat",
+        "type": "textarea"
+      },
+      {
+        "id": "gait",
+        "label": "Gait / walking",
+        "type": "textarea"
+      },
+      {
+        "id": "shoulder",
+        "label": "Shoulder flexion / overhead reach",
+        "type": "textarea"
+      },
+      {
+        "id": "rotation",
+        "label": "Thoracic rotation / seated rotation",
+        "type": "textarea"
+      },
+      {
+        "id": "row",
+        "label": "Row pattern / horizontal pull",
+        "type": "textarea"
+      },
+      {
+        "id": "plank",
+        "label": "Plank / trunk endurance",
+        "type": "textarea"
+      },
+      {
+        "id": "hipmob",
+        "label": "Hip mobility — Thomas test / 90-90",
         "type": "textarea"
       },
       {
@@ -694,7 +734,7 @@ step(2,['mechanism']);
 step(2,['realityResponse']);
 intro(3,[0]);
 step(3,['movementConsent']);
-for (const id of ['squat','hinge','split','push','ankle','carry']) step(3,[id]);
+for (const id of ['squat','hinge','split','push','ankle','carry','posture','singleleg','gait','shoulder','rotation','row','plank','hipmob']) step(3,[id]);
 step(3,['painFlags'],[2]);
 step(3,['quickWin'],[1]);
 step(3,['findings']);

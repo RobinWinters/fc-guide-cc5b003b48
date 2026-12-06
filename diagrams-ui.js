@@ -8,7 +8,7 @@
   const stage = $('diagrams-stage');
   const checks = $('diagrams-checkpoints');
   const list = $('diagrams-faults');
-  const MOVES = ['squat', 'hinge', 'split', 'push', 'ankle', 'carry'];
+  const MOVES = ['squat', 'hinge', 'split', 'push', 'ankle', 'carry', 'posture', 'singleleg', 'gait', 'shoulder', 'rotation', 'row', 'plank', 'hipmob'];
   let opener = null;
   let scrollY = 0;
   let move = null;

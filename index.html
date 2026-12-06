@@ -56,7 +56,8 @@
     <p class="eyebrow">MOVEMENT REFERENCE</p>
     <div class="anatomy-controls" role="group" aria-label="Body view"><button type="button" data-view="front" aria-pressed="true">Front</button><button type="button" data-view="back" aria-pressed="false">Back</button></div>
     <div class="anatomy-controls" role="group" aria-label="Anatomy layer"><button type="button" data-layer="muscles" aria-pressed="true">Muscles</button><button type="button" data-layer="bones" aria-pressed="false">Bones</button><button type="button" data-layer="joints" aria-pressed="false">Joints</button></div>
-    <p class="hint">Tap a region. Left / right belong to the person shown.</p>
+    <p class="hint">Tap a region. Left / right belong to the person shown. Drag to pan, pinch or scroll to zoom.</p>
+    <div class="anatomy-tools"><input id="anatomy-search" type="search" placeholder="Search parts" aria-label="Search parts"><button id="anatomy-labels" type="button" class="quiet" aria-pressed="false">Labels</button><button id="anatomy-zoom-out" type="button" class="quiet" aria-label="Zoom out">&minus;</button><button id="anatomy-zoom-in" type="button" class="quiet" aria-label="Zoom in">+</button><button id="anatomy-zoom-reset" type="button" class="quiet">Reset view</button></div>
     <div class="anatomy-layout">
       <svg id="anatomy-map" role="group" aria-label="Body map"></svg>
       <div class="anatomy-info"><label for="anatomy-part">Choose a part</label><select id="anatomy-part"></select>
