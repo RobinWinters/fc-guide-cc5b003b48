@@ -47,3 +47,10 @@
 .anatomy-tools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .anatomy-tools input{flex:1 1 150px;min-height:44px;background:#000;color:#fff;border:1px solid #555;padding:10px;font-size:15px}
 .anatomy-tools button{min-height:44px;min-width:44px}
+/* V8 P0 fixes. */
+.fault-head{color:#fff}
+#resume{margin:12px 0;align-self:flex-start}
+.fault-dot .fault-hit{fill:#000;fill-opacity:0;stroke:none;pointer-events:all}
+.fault-dot.selected .fault-hit{fill:#000;fill-opacity:0}
+.fault-dot:focus-visible .fault-hit{stroke:none}
+.fault-leader{fill:none;stroke:#888;stroke-width:1.6;stroke-dasharray:5 4;pointer-events:none}

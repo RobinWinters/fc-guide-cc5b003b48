@@ -38,6 +38,78 @@
       b.setAttribute('aria-pressed', String(b.dataset.view === view));
     });
     stage.innerHTML = DIAGRAMS[move].views[view];
+    const svg = stage.querySelector('svg');
+    const HIT_R = 17;
+    const MIN_SEP = 35;
+    if (svg) {
+      const dots = [...svg.querySelectorAll('.fault-dot')].map((group) => {
+        const circle = group.querySelector('circle');
+        const text = group.querySelector('text');
+        const ox = Number(circle.getAttribute('cx'));
+        const oy = Number(circle.getAttribute('cy'));
+        return {group, circle, text, ox, oy, x: ox, y: oy, n: Number(group.dataset.fault)};
+      });
+      const clamp = (dot) => {
+        dot.x = Math.max(17, Math.min(183, dot.x));
+        dot.y = Math.max(17, Math.min(243, dot.y));
+      };
+      const hasClosePair = () => {
+        for (let i = 0; i < dots.length; i++) {
+          for (let j = i + 1; j < dots.length; j++) {
+            if (Math.hypot(dots[j].x - dots[i].x, dots[j].y - dots[i].y) < MIN_SEP - 0.01) return true;
+          }
+        }
+        return false;
+      };
+      for (let pass = 0; pass < 400 && hasClosePair(); pass++) {
+        for (let i = 0; i < dots.length; i++) {
+          for (let j = i + 1; j < dots.length; j++) {
+            const first = dots[i];
+            const second = dots[j];
+            let dx = second.x - first.x;
+            let dy = second.y - first.y;
+            const distance = Math.hypot(dx, dy);
+            if (distance >= MIN_SEP) continue;
+            if (distance === 0) {
+              const angle = ((first.n * 37 + second.n * 91) % 360) * Math.PI / 180;
+              dx = Math.cos(angle);
+              dy = Math.sin(angle);
+            } else {
+              dx /= distance;
+              dy /= distance;
+            }
+            const push = (MIN_SEP - distance) / 2;
+            first.x -= dx * push;
+            first.y -= dy * push;
+            second.x += dx * push;
+            second.y += dy * push;
+            clamp(first);
+            clamp(second);
+          }
+        }
+      }
+      for (const dot of dots) {
+        if (Math.hypot(dot.x - dot.ox, dot.y - dot.oy) >= 0.75) {
+          const leader = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          leader.setAttribute('class', 'fault-leader');
+          leader.setAttribute('x1', String(dot.ox));
+          leader.setAttribute('y1', String(dot.oy));
+          leader.setAttribute('x2', String(dot.x));
+          leader.setAttribute('y2', String(dot.y));
+          svg.insertBefore(leader, dot.group);
+        }
+        dot.circle.setAttribute('cx', String(dot.x));
+        dot.circle.setAttribute('cy', String(dot.y));
+        dot.text.setAttribute('x', String(dot.x));
+        dot.text.setAttribute('y', String(dot.y + 5));
+        const hit = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        hit.setAttribute('class', 'fault-hit');
+        hit.setAttribute('cx', String(dot.x));
+        hit.setAttribute('cy', String(dot.y));
+        hit.setAttribute('r', String(HIT_R));
+        dot.group.insertBefore(hit, dot.group.firstChild);
+      }
+    }
     stage.querySelectorAll('.fault-dot').forEach((dot) => {
       const n = Number(dot.dataset.fault);
       const activate = () => {

@@ -7,7 +7,7 @@ for (const stage of STAGES) for (const field of stage.fields) {
 }
 let storageBlocked = false;
 let storageMessage = '';
-const blankState = () => ({version: 1, stage: 0, screen: 0, answers: {}, timers: STAGES.map(() => ({elapsed: 0, started: null}))});
+const blankState = () => ({version: 1, stage: 0, screen: 0, resume: 0, answers: {}, timers: STAGES.map(() => ({elapsed: 0, started: null}))});
 function load() {
   const fresh = blankState();
   try {
@@ -18,6 +18,8 @@ function load() {
     fresh.stage = saved.stage;
     fresh.screen = Number.isInteger(saved.screen) && saved.screen >= 0 && saved.screen < FLOW.length
       ? saved.screen : FLOW.findIndex(screen => screen.stage === saved.stage);
+    fresh.resume = (Number.isInteger(saved && saved.resume) && saved.resume > 0 && saved.resume < FLOW.length)
+      ? saved.resume : (fresh.screen > 0 ? fresh.screen : 0);
     for (const [key, value] of Object.entries(saved.answers)) {
       const field = allFields.get(key);
       if (!field || typeof value !== 'string') continue;
@@ -291,6 +293,8 @@ function render(focus = false) {
   $('stage-budget').hidden = screen.type !== 'intro';
   $('stage-budget').textContent = stage ? `${stage.minutes === null ? 'SAME EVENING' : stage.minutes + ' MINUTES'} / ${STAGE_PURPOSES[screen.stage]}` : '';
   $('start-content').hidden = screen.type !== 'start';
+  $('resume').hidden = !(screen.type === 'start' && state.resume > 0);
+  if (!$('resume').hidden) $('resume').textContent = `Resume consultation — step ${state.resume + 1} of ${FLOW.length}`;
   $('prompts').replaceChildren();
   if (stage) renderBlocks($('prompts'), screen.blocks.map(i => stage.blocks[i]));
   $('prompts').className = hero ? 'intro-cues' : 'step-prompts';
@@ -326,6 +330,7 @@ function navigate(delta) {
     }
   }
   state.screen = next;
+  if (next > 0) state.resume = next;
   save(); render(true);
 }
 $('answers').addEventListener('submit', event => { event.preventDefault(); navigate(1); });
@@ -352,6 +357,7 @@ $('home').addEventListener('click', () => {
   state.screen = 0;
   save(); render(true);
 });
+$('resume').addEventListener('click', () => { if (state.screen === 0 && state.resume > 0) navigate(state.resume); });
 $('back').addEventListener('click', () => navigate(-1));
 $('next').addEventListener('click', () => navigate(1));
 $('timer-toggle').addEventListener('click', () => {
