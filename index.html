@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Live Fit FC">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Live Fit · Consultation</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -18,6 +18,7 @@
   <script src="app.js" defer></script>
   <script src="db.js" defer></script>
   <script src="clients.js" defer></script>
+  <script src="sync.js" defer></script>
   <script src="anatomy.js" defer></script>
   <script src="anatomy-ui.js" defer></script>
   <script src="diagrams.js" defer></script>
@@ -84,6 +85,24 @@
       <div class="clients-toolbar"><div><p class="eyebrow">CLIENT BOOK / THIS DEVICE</p><h3 id="clients-list-heading">Your clients</h3></div><button id="new-client" type="button">New client</button></div>
       <p id="clients-empty" class="hint" hidden>No clients saved yet. Add a client to keep consultations and session notes together.</p>
       <div id="client-list" class="client-list"></div>
+      <section class="client-section settings-section" aria-labelledby="settings-heading">
+        <button id="settings-toggle" type="button" class="section-toggle" aria-expanded="false" aria-controls="settings-panel"><span><span class="eyebrow">DEVICE CONNECTION</span><strong id="settings-heading">Settings</strong></span><span aria-hidden="true">＋</span></button>
+        <div id="settings-panel" hidden>
+          <form id="settings-form" class="compact-form" autocomplete="off">
+            <label for="gateway-url">Gateway URL<input id="gateway-url" name="gatewayUrl" type="url" inputmode="url" placeholder="Paste the gateway address"></label>
+            <label for="gateway-token">Install token<input id="gateway-token" name="gatewayToken" type="password" autocomplete="off"></label>
+            <div class="settings-actions"><button id="save-settings" type="submit">Save settings</button><button id="clear-settings" type="button" class="quiet">Clear</button></div>
+            <p id="settings-status" role="status" class="hint"></p>
+          </form>
+        </div>
+      </section>
+      <section class="client-section outbox-section" aria-labelledby="outbox-heading">
+        <div class="outbox-heading"><div><p class="eyebrow">CLIENT BOOK HANDOFF</p><h4 id="outbox-heading">Outbox</h4></div><p id="outbox-counts" class="hint">0 queued · 0 sent</p></div>
+        <button id="sync-now" type="button">Sync now</button><p id="sync-hint" class="hint">Configure a gateway in Settings to sync queued rows.</p>
+        <p id="sync-result" role="status"></p>
+        <div id="outbox-list" class="outbox-list"></div>
+        <textarea id="outbox-copy-fallback" class="sr-only" aria-label="Rows ready to copy" readonly></textarea>
+      </section>
     </section>
     <section id="client-form-view" hidden aria-labelledby="client-form-heading">
       <div class="clients-toolbar"><div><p class="eyebrow">CLIENT RECORD</p><h3 id="client-form-heading">New client</h3></div></div>

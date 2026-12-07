@@ -1,7 +1,7 @@
 'use strict';
 // Upgrade from live-fit-fc-static-v2; activation removes earlier app caches.
-const CACHE = 'live-fit-fc-static-v9';
-const FILES = ['index.html','styles.css','content.js','app.js','db.js','clients.js','anatomy.js','anatomy-ui.js','diagrams.js','diagrams-ui.js','img/anatomy-front.svg','img/anatomy-back.svg','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','img/start.jpg','img/stage-1.jpg','img/stage-2.jpg','img/stage-3.jpg','img/stage-4.jpg','img/stage-5.jpg','img/stage-6.jpg','img/stage-7.jpg','img/stage-8.jpg'];
+const CACHE = 'live-fit-fc-static-v10';
+const FILES = ['index.html','styles.css','content.js','app.js','db.js','clients.js','sync.js','anatomy.js','anatomy-ui.js','diagrams.js','diagrams-ui.js','img/anatomy-front.svg','img/anatomy-back.svg','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','img/start.jpg','img/stage-1.jpg','img/stage-2.jpg','img/stage-3.jpg','img/stage-4.jpg','img/stage-5.jpg','img/stage-6.jpg','img/stage-7.jpg','img/stage-8.jpg'];
 const assets = FILES.map(file => new URL(file, self.registration.scope).href);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(assets)).then(() => self.skipWaiting()));
