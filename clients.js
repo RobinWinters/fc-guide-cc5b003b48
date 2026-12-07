@@ -32,7 +32,7 @@
   }
   async function renderList() {
     if (!(await ready())) return;
-    currentClient = null; showOnly('clients-list-view');
+    currentClient = null; $c('client-detail-view').dataset.clientId = ''; showOnly('clients-list-view');
     const clients = (await window.FCDB.all('clients')).sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
     const list = $c('client-list'); list.replaceChildren(); $c('clients-empty').hidden = clients.length > 0;
     for (const client of clients) {
@@ -75,7 +75,7 @@
   async function openDetail(id) {
     if (!(await ready())) return;
     const client = await window.FCDB.get('clients', id); if (!client) return renderList();
-    currentClient = client; showOnly('client-detail-view'); $c('client-detail-heading').textContent = clientLabel(client);
+    currentClient = client; $c('client-detail-view').dataset.clientId = client.id; showOnly('client-detail-view'); $c('client-detail-heading').textContent = clientLabel(client);
     const info = $c('client-info'); info.replaceChildren();
     info.append(infoLine('Status', client.status), infoLine('Goal', client.goal), infoLine('Email', client.email), infoLine('Phone', client.phone), infoLine('Training limit', client.trainingLimit), infoLine('Notes', client.notes));
     $c('session-form').reset(); $c('session-date').value = today(); $c('plan-form').reset(); $c('followup-form').reset(); await renderDetailRecords();
@@ -104,6 +104,7 @@
     }
     if (!followups.length) followupBox.append(textRecord('No follow-ups saved yet.', 'hint'));
   }
+  window.FCRenderClientRecords = renderDetailRecords;
   function buildConsultPayload(state, client) {
     const answers = state && state.answers ? state.answers : {}; const nextStep = String(answers.nextStep || '').trim(); const followup = String(answers.followup || '').trim();
     const status = answers.followupPermission ? 'Permitted' : 'Pending';

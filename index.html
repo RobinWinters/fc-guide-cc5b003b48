@@ -19,6 +19,7 @@
   <script src="db.js" defer></script>
   <script src="clients.js" defer></script>
   <script src="sync.js" defer></script>
+  <script src="plans.js" defer></script>
   <script src="anatomy.js" defer></script>
   <script src="anatomy-ui.js" defer></script>
   <script src="diagrams.js" defer></script>
@@ -120,12 +121,41 @@
       </form>
     </section>
     <section id="client-detail-view" hidden aria-labelledby="client-detail-heading">
-      <div class="clients-toolbar"><div><p class="eyebrow">CLIENT RECORD</p><h3 id="client-detail-heading"></h3></div><div class="client-toolbar-actions"><button id="edit-client" type="button" class="quiet">Edit</button><button id="back-to-clients" type="button" class="quiet">All clients</button></div></div>
+      <div class="clients-toolbar"><div><p class="eyebrow">CLIENT RECORD</p><h3 id="client-detail-heading"></h3></div><div class="client-toolbar-actions"><button id="generate-plan-button" type="button">Generate plan</button><button id="edit-client" type="button" class="quiet">Edit</button><button id="back-to-clients" type="button" class="quiet">All clients</button></div></div>
+      <p id="generate-plan-hint" class="hint"></p>
       <div id="client-info" class="client-info"></div>
       <section class="client-section" aria-labelledby="consultations-heading"><h4 id="consultations-heading">Consultations</h4><div id="client-consultations"></div></section>
       <section class="client-section" aria-labelledby="sessions-heading"><h4 id="sessions-heading">Sessions</h4><div id="client-sessions"></div><form id="session-form" class="compact-form" autocomplete="off"><p class="eyebrow">ADD SESSION</p><div class="compact-grid"><label for="session-date">Date<input id="session-date" name="date" type="date" required></label><label for="session-type">Type<input id="session-type" name="type" placeholder="A / B / C / Consult"></label><label for="session-top-loads">Top loads<input id="session-top-loads" name="topLoads"></label><label for="session-notes">Notes<textarea id="session-notes" name="notes" rows="2"></textarea></label></div><button type="submit">Add session</button></form></section>
       <section class="client-section" aria-labelledby="plans-heading"><h4 id="plans-heading">Plans</h4><div id="client-plans"></div><form id="plan-form" class="compact-form" autocomplete="off"><p class="eyebrow">ADD PLAN</p><label for="plan-title">Title<input id="plan-title" name="title" required></label><label for="plan-text">Text<textarea id="plan-text" name="text" rows="3" required></textarea></label><button type="submit">Add plan</button></form></section>
       <section class="client-section" aria-labelledby="followups-heading"><h4 id="followups-heading">Follow-ups</h4><div id="client-followups"></div><form id="followup-form" class="compact-form" autocomplete="off"><p class="eyebrow">ADD FOLLOW-UP</p><label for="followup-item">Item<input id="followup-item" name="item" required></label><label for="followup-due">Due<input id="followup-due" name="due" type="datetime-local"></label><button type="submit">Add follow-up</button></form></section>
+    </section>
+    <section id="plan-generator-view" hidden aria-labelledby="plan-generator-heading">
+      <div class="clients-toolbar"><div><p class="eyebrow">TRAINING PLAN / DRAFT</p><h3 id="plan-generator-heading">Generate plan</h3></div></div>
+      <p id="plan-state" role="status" class="hint"></p>
+      <section id="plan-fallback-panel" class="plan-panel" hidden aria-labelledby="plan-fallback-heading">
+        <h4 id="plan-fallback-heading">Continue with a copyable prompt</h4>
+        <p class="hint">No configured AI route is available. Copy this prompt into an AI tool, then paste its JSON response below for validation.</p>
+        <label for="plan-prompt">Prompt</label>
+        <textarea id="plan-prompt" rows="14" readonly spellcheck="false"></textarea>
+        <div class="plan-actions"><button id="copy-plan-prompt" type="button">Copy prompt</button><button id="retry-plan-gateway" type="button" class="quiet">Retry gateway</button></div>
+        <p id="plan-copy-status" role="status" class="hint"></p>
+        <label for="pasted-plan">Paste returned JSON</label>
+        <textarea id="pasted-plan" rows="8" spellcheck="false" placeholder="Paste a JSON object or fenced JSON block"></textarea>
+        <button id="use-pasted-plan" type="button">Use pasted plan</button>
+        <p id="plan-validation-errors" role="alert" class="plan-errors"></p>
+      </section>
+      <form id="plan-editor" class="compact-form plan-editor" hidden autocomplete="off">
+        <p class="plan-draft-warning">Draft — review before use.</p>
+        <div id="plan-warnings" class="plan-warnings" aria-live="polite"></div>
+        <label for="plan-frequency">Frequency<input id="plan-frequency" name="frequency"></label>
+        <label for="plan-split">Split<input id="plan-split" name="split"></label>
+        <label for="plan-progression">Progression <span class="hint">One item per line</span><textarea id="plan-progression" name="progression" rows="4"></textarea></label>
+        <label for="plan-training-limit">Training limit<input id="plan-training-limit" name="training_limit"></label>
+        <label for="plan-review-date">Review date<input id="plan-review-date" name="review_date" type="date"></label>
+        <div id="plan-sessions" class="plan-sessions"></div>
+        <div class="plan-actions"><button id="save-generated-plan" type="submit">Save draft plan</button><button id="cancel-generated-plan" type="button" class="quiet">Cancel</button></div>
+        <p id="plan-editor-errors" role="alert" class="plan-errors"></p>
+      </form>
     </section>
     <section id="save-client-view" hidden aria-labelledby="save-client-heading">
       <div class="clients-toolbar"><div><p class="eyebrow">CONSULTATION COMPLETE</p><h3 id="save-client-heading">Save to client</h3></div></div>
