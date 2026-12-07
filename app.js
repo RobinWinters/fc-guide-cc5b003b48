@@ -421,6 +421,7 @@ window.addEventListener('storage', event => {
     save(); renderTimer();
   }
 });
+window.FCGetConsultState = () => state;
 render();
 // Probe storage once on startup, including private/file browsing restrictions.
 save();

@@ -16,6 +16,8 @@
   <link rel="stylesheet" href="styles.css">
   <script src="content.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="db.js" defer></script>
+  <script src="clients.js" defer></script>
   <script src="anatomy.js" defer></script>
   <script src="anatomy-ui.js" defer></script>
   <script src="diagrams.js" defer></script>
@@ -25,7 +27,7 @@
   <header class="topbar">
     <div class="progress-heading"><span id="stage-label"></span><span id="step-label"></span></div>
     <progress id="progress" max="58" value="1" aria-label="Consultation progress"></progress>
-    <div class="header-controls"><button id="home" type="button" class="quiet" aria-label="Return to the home screen">Home</button><div id="timer-card" class="timer-card" aria-label="Stage timer"><output id="timer">00:00</output><button id="timer-toggle" type="button">Start</button><button id="timer-reset" type="button" aria-label="Reset stage timer">Reset</button><span id="remaining" class="sr-only"></span></div><button id="open-anatomy" type="button" class="quiet" data-open-anatomy>Anatomy</button><button id="help" type="button" class="quiet">Objection help ↗</button></div>
+    <div class="header-controls"><button id="home" type="button" class="quiet" aria-label="Return to the home screen">Home</button><div id="timer-card" class="timer-card" aria-label="Stage timer"><output id="timer">00:00</output><button id="timer-toggle" type="button">Start</button><button id="timer-reset" type="button" aria-label="Reset stage timer">Reset</button><span id="remaining" class="sr-only"></span></div><button id="open-anatomy" type="button" class="quiet" data-open-anatomy>Anatomy</button><button id="open-clients" type="button" class="quiet">Clients</button><button id="help" type="button" class="quiet">Objection help ↗</button></div>
   </header>
   <div id="storage-warning" class="notice" role="alert" hidden></div>
   <main id="main">
@@ -43,7 +45,7 @@
         <p>Review before sharing. Copying does not send anything. Private notes are excluded.</p>
         <p id="summary-gaps" class="hint"></p>
         <label for="summary">Plain-text draft</label><textarea id="summary" readonly rows="18" spellcheck="false"></textarea>
-        <button id="copy" type="button">Copy summary ↗</button><p id="copy-status" role="status"></p>
+        <div class="summary-actions"><button id="copy" type="button">Copy summary ↗</button><button id="save-to-client" type="button" class="quiet">Save to client</button></div><p id="copy-status" role="status"></p><p id="save-client-status" role="status"></p>
       </section>
       <button id="new" class="quiet" type="button">New consultation</button>
     </section>
@@ -74,6 +76,45 @@
     <ul id="diagrams-checkpoints" class="diagram-checks"></ul>
     <p class="eyebrow">COMMON FAULTS</p>
     <div id="diagrams-faults"></div>
+  </dialog>
+  <dialog id="clients" aria-labelledby="clients-title">
+    <div class="dialog-top"><h2 id="clients-title">Clients</h2><button id="close-clients" type="button" class="quiet">Close</button></div>
+    <p id="clients-storage-notice" class="notice" role="alert" hidden></p>
+    <section id="clients-list-view" aria-labelledby="clients-list-heading">
+      <div class="clients-toolbar"><div><p class="eyebrow">CLIENT BOOK / THIS DEVICE</p><h3 id="clients-list-heading">Your clients</h3></div><button id="new-client" type="button">New client</button></div>
+      <p id="clients-empty" class="hint" hidden>No clients saved yet. Add a client to keep consultations and session notes together.</p>
+      <div id="client-list" class="client-list"></div>
+    </section>
+    <section id="client-form-view" hidden aria-labelledby="client-form-heading">
+      <div class="clients-toolbar"><div><p class="eyebrow">CLIENT RECORD</p><h3 id="client-form-heading">New client</h3></div></div>
+      <form id="client-form" class="client-form" autocomplete="off">
+        <div class="client-form-grid">
+          <label for="client-name">Name <span aria-hidden="true">*</span><input id="client-name" name="name" required></label>
+          <label for="client-email">Email<input id="client-email" name="email" type="email"></label>
+          <label for="client-phone">Phone<input id="client-phone" name="phone" type="tel"></label>
+          <label for="client-status">Status<input id="client-status" name="status"></label>
+          <label for="client-goal">Goal<textarea id="client-goal" name="goal" rows="3"></textarea></label>
+          <label for="client-training-limit">Training limit<input id="client-training-limit" name="trainingLimit"></label>
+          <label for="client-notes">Notes<textarea id="client-notes" name="notes" rows="4"></textarea></label>
+        </div>
+        <div class="client-form-actions"><button id="save-client" type="submit">Save client</button><button id="cancel-client" type="button" class="quiet">Cancel</button><button id="delete-client" type="button" class="quiet" hidden>Delete client</button></div>
+      </form>
+    </section>
+    <section id="client-detail-view" hidden aria-labelledby="client-detail-heading">
+      <div class="clients-toolbar"><div><p class="eyebrow">CLIENT RECORD</p><h3 id="client-detail-heading"></h3></div><div class="client-toolbar-actions"><button id="edit-client" type="button" class="quiet">Edit</button><button id="back-to-clients" type="button" class="quiet">All clients</button></div></div>
+      <div id="client-info" class="client-info"></div>
+      <section class="client-section" aria-labelledby="consultations-heading"><h4 id="consultations-heading">Consultations</h4><div id="client-consultations"></div></section>
+      <section class="client-section" aria-labelledby="sessions-heading"><h4 id="sessions-heading">Sessions</h4><div id="client-sessions"></div><form id="session-form" class="compact-form" autocomplete="off"><p class="eyebrow">ADD SESSION</p><div class="compact-grid"><label for="session-date">Date<input id="session-date" name="date" type="date" required></label><label for="session-type">Type<input id="session-type" name="type" placeholder="A / B / C / Consult"></label><label for="session-top-loads">Top loads<input id="session-top-loads" name="topLoads"></label><label for="session-notes">Notes<textarea id="session-notes" name="notes" rows="2"></textarea></label></div><button type="submit">Add session</button></form></section>
+      <section class="client-section" aria-labelledby="plans-heading"><h4 id="plans-heading">Plans</h4><div id="client-plans"></div><form id="plan-form" class="compact-form" autocomplete="off"><p class="eyebrow">ADD PLAN</p><label for="plan-title">Title<input id="plan-title" name="title" required></label><label for="plan-text">Text<textarea id="plan-text" name="text" rows="3" required></textarea></label><button type="submit">Add plan</button></form></section>
+      <section class="client-section" aria-labelledby="followups-heading"><h4 id="followups-heading">Follow-ups</h4><div id="client-followups"></div><form id="followup-form" class="compact-form" autocomplete="off"><p class="eyebrow">ADD FOLLOW-UP</p><label for="followup-item">Item<input id="followup-item" name="item" required></label><label for="followup-due">Due<input id="followup-due" name="due" type="datetime-local"></label><button type="submit">Add follow-up</button></form></section>
+    </section>
+    <section id="save-client-view" hidden aria-labelledby="save-client-heading">
+      <div class="clients-toolbar"><div><p class="eyebrow">CONSULTATION COMPLETE</p><h3 id="save-client-heading">Save to client</h3></div></div>
+      <p>Choose an existing client or create a new client for this consultation.</p>
+      <div id="save-client-picker" class="client-list"></div>
+      <button id="save-new-client" type="button" class="quiet">New client</button>
+      <p id="save-client-confirmation" role="status"></p>
+    </section>
   </dialog>
   <noscript><p class="notice">Enable JavaScript to run the consultation and save answers on this device.</p></noscript>
 </body>
