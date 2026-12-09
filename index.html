@@ -58,13 +58,15 @@
   <dialog id="anatomy" aria-labelledby="anatomy-title">
     <div class="dialog-top"><h2 id="anatomy-title">Anatomy</h2><button id="close-anatomy" type="button" class="quiet">Close</button></div>
     <p class="eyebrow">MOVEMENT REFERENCE</p>
-    <div class="anatomy-controls" role="group" aria-label="Body view"><button type="button" data-view="front" aria-pressed="true">Front</button><button type="button" data-view="back" aria-pressed="false">Back</button></div>
-    <div class="anatomy-controls" role="group" aria-label="Anatomy layer"><button type="button" data-layer="muscles" aria-pressed="true">Muscles</button><button type="button" data-layer="bones" aria-pressed="false">Bones</button><button type="button" data-layer="joints" aria-pressed="false">Joints</button></div>
-    <p class="hint">Tap a region. Left / right belong to the person shown. Drag to pan, pinch or scroll to zoom.</p>
-    <div class="anatomy-tools"><input id="anatomy-search" type="search" placeholder="Search parts" aria-label="Search parts"><button id="anatomy-labels" type="button" class="quiet" aria-pressed="false">Labels</button><button id="anatomy-zoom-out" type="button" class="quiet" aria-label="Zoom out">&minus;</button><button id="anatomy-zoom-in" type="button" class="quiet" aria-label="Zoom in">+</button><button id="anatomy-zoom-reset" type="button" class="quiet">Reset view</button></div>
+    <div class="anatomy-segs"><div class="anatomy-controls" role="group" aria-label="Body view"><button type="button" data-view="front" aria-pressed="true">Front</button><button type="button" data-view="back" aria-pressed="false">Back</button></div>
+    <div class="anatomy-controls" role="group" aria-label="Anatomy layer"><button type="button" data-layer="muscles" aria-pressed="true">Muscles</button><button type="button" data-layer="bones" aria-pressed="false">Bones</button><button type="button" data-layer="joints" aria-pressed="false">Joints</button></div></div>
+    <p class="hint">Tap a part. Left / right belong to the person shown. Dashed markers = deep parts, region shown.</p>
+    <div class="anatomy-tools"><button id="anatomy-labels" type="button" class="quiet" aria-pressed="false">Labels</button><button id="anatomy-zoom-out" type="button" class="quiet" aria-label="Zoom out">&minus;</button><button id="anatomy-zoom-in" type="button" class="quiet" aria-label="Zoom in">+</button><button id="anatomy-zoom-reset" type="button" class="quiet">Reset view</button></div>
     <div class="anatomy-layout">
       <svg id="anatomy-map" role="group" aria-label="Body map"></svg>
-      <div class="anatomy-info"><label for="anatomy-part">Choose a part</label><select id="anatomy-part"></select>
+      <div class="anatomy-info">
+        <div id="anatomy-chips" class="anatomy-chips" aria-label="Common parts"></div>
+        <div class="anatomy-find"><div class="find-row"><input id="anatomy-search" type="search" placeholder="Search parts" aria-label="Search parts"><label class="sr-only" for="anatomy-part">Choose a part</label><select id="anatomy-part" aria-label="Choose a part"></select></div></div>
         <section id="anatomy-detail" class="anatomy-card" aria-live="polite" aria-atomic="true"><p class="anatomy-tags"><span id="anatomy-tag-layer"></span><span id="anatomy-tag-view"></span></p><h3 id="anatomy-name">Choose a region.</h3><p id="anatomy-function" class="anatomy-function"></p><div class="anatomy-block"><p class="eyebrow">What it does</p><p id="anatomy-desc"></p></div><div class="anatomy-block part-only"><p class="eyebrow">What clients often feel</p><p id="anatomy-feel"></p></div><div class="anatomy-block part-only"><p class="eyebrow">What to look for</p><p id="anatomy-look"></p></div><div class="anatomy-block part-only"><p class="eyebrow">Movement Snapshot links</p><p id="anatomy-moves" class="anatomy-moves"></p></div><div class="anatomy-block"><p class="eyebrow">FC NOTE</p><p id="anatomy-note"></p></div></section>
       </div>
     </div>

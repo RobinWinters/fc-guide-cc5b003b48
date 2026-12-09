@@ -65,3 +65,60 @@
 
 /* V10: gateway settings and local outbox handoff. */
 .section-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:10px 0;background:transparent;color:#fff;border:0;border-top:1px solid #555;border-radius:0;text-align:left}.section-toggle>span:first-child{display:flex;flex-direction:column;gap:2px}.section-toggle .eyebrow{color:var(--orange);margin:0}.section-toggle strong{font-size:20px}.settings-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.outbox-heading{display:flex;align-items:end;justify-content:space-between;gap:12px}.outbox-heading h4{font-size:20px;margin:0}.outbox-heading .eyebrow{color:var(--orange);margin:0 0 4px}.outbox-heading .hint{margin:0;text-align:right}.outbox-section>#sync-now{margin-top:14px}.outbox-list{display:grid;gap:8px;margin-top:14px}.outbox-row{border-top:1px solid #333;padding:12px 0}.outbox-row.is-sent{opacity:.72}.outbox-row-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.outbox-row-heading strong{font-size:14px;line-height:1.4;overflow-wrap:anywhere}.outbox-row-heading span{color:var(--orange);font-size:11px;font-weight:800;text-transform:uppercase;white-space:nowrap}.outbox-error{color:#ffb9a5!important;margin:6px 0}.outbox-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.outbox-actions button{font-size:12px;margin:0;min-height:40px}.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+/* V13: Anatomy redo — mobile-first hero figure, compact controls, bottom detail card.
+   Figure rendering: smoothed organic paths (surface) + dashed region markers (deep). */
+#anatomy{width:min(960px,100%);height:100dvh;max-height:100dvh;margin:0 auto;padding:10px 12px 16px;border:0}
+@media(min-width:700px){#anatomy{height:auto;max-height:94dvh;margin:auto;border:1px solid #333}}
+#anatomy .dialog-top{position:sticky;top:-10px;background:#000;z-index:3;padding:6px 0}
+#anatomy-title{font-size:24px;margin:0}
+#anatomy>.eyebrow{display:none}
+#anatomy .hint{font-size:12px;margin:6px 0;color:#aaa}
+.anatomy-controls{gap:4px;margin:4px 0}
+.anatomy-controls button{padding:7px 4px;font-size:14px;min-height:38px}
+.anatomy-segs{display:flex;gap:8px}
+.anatomy-segs .anatomy-controls{flex:1}
+.anatomy-tools{margin:4px 0}
+.anatomy-tools button{min-height:36px;min-width:40px;padding:4px 8px;font-size:13px}
+.anatomy-find{margin:6px 0}
+.anatomy-find summary{min-height:40px;display:flex;align-items:center;font-weight:700;font-size:14px;cursor:pointer;color:#ddd}
+.anatomy-find .find-row{display:flex;gap:6px;flex-wrap:wrap;padding:4px 0 8px}
+.anatomy-find input{flex:1 1 140px;min-height:44px;background:#000;color:#fff;border:1px solid #555;padding:10px;font-size:15px}
+.anatomy-find select{flex:1 1 180px;min-height:44px}
+.anatomy-layout{display:block}
+#anatomy-map{width:100%;height:min(62svh,620px);max-height:none;padding:6px 2px}
+@media(min-width:900px){.anatomy-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px}#anatomy-map{height:min(72svh,680px)}.anatomy-info{position:sticky;top:52px}}
+#anatomy-map .silhouette{fill:#1c1c1c;stroke:#555;stroke-width:3}
+#anatomy-map .part{fill:#dbdbdb;fill-opacity:.96;stroke:#0d0d0d;stroke-width:2.2;cursor:pointer;transition:fill 160ms}
+#anatomy-map .part:hover{fill:#fff}
+#anatomy-map .part.region{fill:#8a8a8a;fill-opacity:.28;stroke:#cfcfcf;stroke-width:1.6;stroke-dasharray:7 6}
+#anatomy-map .part.region:hover{fill-opacity:.45}
+#anatomy-map [data-part][aria-pressed="true"]{fill:var(--orange);fill-opacity:1;stroke:#fff;stroke-width:3;filter:drop-shadow(0 0 10px rgba(247,86,21,.55))}
+#anatomy-map .part:focus-visible{outline:none;stroke:var(--orange);stroke-width:4}
+#anatomy-map .hit{fill:none;stroke:rgba(0,0,0,0);stroke-width:44;pointer-events:stroke}
+#anatomy-map.zone-map .part{fill:#fff;fill-opacity:.13;stroke:#fff;stroke-width:1.1;stroke-dasharray:none}
+#anatomy-map.zone-map .part.region{fill-opacity:.13;stroke-dasharray:3 3}
+#anatomy-map.zone-map [data-part][aria-pressed="true"]{fill:var(--orange);fill-opacity:.55;stroke:var(--orange);stroke-width:1.8}
+#anatomy-map.zone-map .hit{stroke-width:20}
+.anatomy-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.anatomy-chips[hidden]{display:none}
+.anatomy-chip{flex:0 1 auto;padding:9px 12px;min-height:44px;background:#161616;color:#fff;border:1px solid #555;border-radius:999px;font-size:13px;font-weight:700}
+.anatomy-chip:active{background:var(--orange);border-color:var(--orange)}
+.anatomy-info>label{display:none}
+#anatomy-detail{margin-top:10px;padding:14px}
+#anatomy-name{font-size:22px;margin:0 0 8px}
+.anatomy-function{font-size:15px}
+/* V13.1 refinements from screenshot review */
+@media(max-width:699px){.anatomy-segs{flex-direction:column;gap:0}}
+#anatomy-map .part.region{fill-opacity:.16}
+#anatomy-map.zone-map .part{fill-opacity:.09;stroke-opacity:.55}
+#anatomy-map.zone-map .part.region{fill-opacity:.09}
+
+/* V13.2: 44px targets everywhere in the dialog; compact find row */
+#anatomy button{min-height:44px}
+.anatomy-find{margin:2px 0 6px}
+.anatomy-find .find-row{display:flex;gap:6px}
+.anatomy-find input{flex:1 1 45%;min-width:0;min-height:44px;background:#000;color:#fff;border:1px solid #555;padding:8px;font-size:14px}
+.anatomy-find select{flex:1 1 55%;min-width:0;min-height:44px;font-size:14px}
+#anatomy-map .plabel.sel{fill:#fff;stroke:#000;stroke-width:5px}
+#anatomy-map .part{transition:none}
