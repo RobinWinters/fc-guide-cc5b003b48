@@ -20,12 +20,11 @@
 <body>
   <header class="w-topbar">
     <div class="w-progress-heading"><span id="w-section"></span><span id="w-step"></span></div>
-    <progress id="w-progress" max="23" value="1" aria-label="Mega Wizard progress"></progress>
-    <p class="w-topbar-links"><a href="index.html" class="w-quiet">← Consultation app</a>
-    <label class="w-jump-label">Jump to <select id="w-jump" aria-label="Jump to a wizard screen"></select></label></p>
+    <progress id="w-progress" max="12" value="1" aria-label="Wizard progress"></progress>
+    <p class="w-topbar-links"><a href="index.html" class="w-quiet">← Consultation app</a></p>
   </header>
   <main id="w-main">
-    <section aria-label="Current Mega Wizard screen">
+    <section aria-label="Current wizard screen">
       <img id="w-hero" class="w-hero" alt="" hidden>
       <p class="w-eyebrow">ROBIN · LIVE FIT GYM — MEGA WIZARD</p>
       <h1 id="w-title" tabindex="-1"></h1>
@@ -34,21 +33,20 @@
       <p id="w-offline" class="w-hint"></p>
       <div id="w-fields"></div>
       <section id="w-summary-box" aria-labelledby="w-title" hidden>
-        <p id="w-gaps" class="w-hint"></p>
-        <p class="w-redflag">Before sharing: read the summary once for any health or medication detail that may have been typed into a free-text field. Health-history and medication screens are excluded by structure; free text is excluded only by your review.</p>
+        <p class="w-redflag">Before sharing, check free text for health or medication details.</p>
         <label for="w-summary">Plain-text summary</label>
-        <textarea id="w-summary" readonly rows="20" spellcheck="false"></textarea>
+        <textarea id="w-summary" readonly rows="18" spellcheck="false"></textarea>
         <button id="w-copy" type="button">Copy summary ↗</button>
         <p id="w-copy-status" role="status"></p>
       </section>
       <button id="w-new" class="w-quiet" type="button">New wizard record</button>
     </section>
   </main>
-  <nav class="w-navigation" aria-label="Mega Wizard navigation">
+  <nav class="w-navigation" aria-label="Wizard navigation">
     <button id="w-back" class="w-quiet" type="button">← Back</button>
     <span id="w-save" role="status">Starting…</span>
     <button id="w-next" type="button">Continue →</button>
   </nav>
-  <noscript><p>Enable JavaScript to run the Mega Wizard and save answers on this device.</p></noscript>
+  <noscript><p>Enable JavaScript to run the wizard and save answers on this device.</p></noscript>
 </body>
 </html>
