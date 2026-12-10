@@ -2,12 +2,12 @@
 // GENERATED from ../wizard-template.json by ../sync_template.py — do not hand-edit.
 const WIZARD_TEMPLATE = {
  "id": "mega-wizard-elite-fc",
- "title": "Mega Wizard — Elite Fitness Consultation Template (Streamlined)",
- "version": "2.0.0",
- "built": "2026-12-09",
+ "title": "Mega Wizard — Elite Fitness Consultation Template (Functional Core)",
+ "version": "3.0.0",
+ "built": "2026-12-10",
  "trainer": "Robin Winters, Live Fit Gym",
  "storageKey": "live-fit-mega-wizard-v1",
- "sourceNote": "Streamlined v2, built from wizard-template-v1-massive.json by build_template.py. Core flow is the default path; every v1 field is preserved in a screen's core fields or its collapsed 'advanced' (Add detail) layer. The web module and PDFs are generated from this file — do not hand-edit generated copies.",
+ "sourceNote": "Wizard v3 (Functional Core), built from the v2 streamlined template by functional/build_template_v3.py. Session arc: Warm-Up (RAMP) -> Active Stretching -> Functional Training (tiered patterns) -> Resistance -> Bodybuilding -> Cool-Down -> Passive Stretching. Every v2 field ID is preserved exactly once across core + advanced; v3 adds the functional tier fields, active-stretch mode, bodybuilding technique and a BFR screening note. Evidence base: RESEARCH-FUNCTIONAL-CORE-2026.md. The web module and PDFs are generated from this file — do not hand-edit generated copies.",
  "rules": [
   "Record only what the client reports or what is observed. This wizard does not diagnose, clear, or determine medical readiness.",
   "Any red-flag answer stops the affected activity, follows gym policy, and triggers the recorded referral or clearance step before training.",
@@ -56,8 +56,14 @@ const WIZARD_TEMPLATE = {
     "schedTime",
     "sessionFocus",
     "warmGenChoice",
+    "activeStretchMode",
+    "funcLowerPattern",
+    "funcUpperPattern",
+    "funcLungeCarry",
+    "funcRotateGround",
     "mainAExercise",
     "mainAScheme",
+    "bbTechnique",
     "mainBChoices",
     "condFormat",
     "coreChoices",
@@ -116,16 +122,19 @@ const WIZARD_TEMPLATE = {
     {
      "id": "sessionType",
      "label": "Session type",
-     "type": "single",
+     "type": "picker-single",
      "required": true,
      "options": [
       "New fitness consultation (FC)",
       "Goal Architecture session (existing client)",
       "Session 1 full baseline",
       "4-week re-test",
-      "Chelsea review walkthrough",
+      "Chelsea review walkthrough"
+     ],
+     "moreOptions": [
       "Other"
-     ]
+     ],
+     "pickerNoun": "options"
     },
     {
      "id": "consentAssess",
@@ -371,10 +380,10 @@ const WIZARD_TEMPLATE = {
       "Lower back",
       "Shoulder",
       "Knee",
-      "Hip",
-      "Neck"
+      "Hip"
      ],
      "moreOptions": [
+      "Neck",
       "Elbow / wrist",
       "Ankle / foot",
       "Other — noted below"
@@ -628,10 +637,10 @@ const WIZARD_TEMPLATE = {
       "Proceed modified — flagged area/activity avoided",
       "Hold — medical clearance requested",
       "Refer — physician",
-      "Refer — physical therapist",
       "Stop session — urgent symptoms today"
      ],
      "moreOptions": [
+      "Refer — physical therapist",
       "Refer — registered dietitian",
       "Refer — mental-health professional"
      ],
@@ -669,12 +678,12 @@ const WIZARD_TEMPLATE = {
      "options": [
       "Lose body fat",
       "Build muscle / get stronger",
-      "Improve fitness / endurance",
       "Move without pain",
-      "Sport performance",
       "Confidence / look and feel better"
      ],
      "moreOptions": [
+      "Improve fitness / endurance",
+      "Sport performance",
       "Mobility / flexibility",
       "Health markers (as directed by their clinician)",
       "Return to activity after a layoff",
@@ -794,16 +803,19 @@ const WIZARD_TEMPLATE = {
     {
      "id": "histTrainingAge",
      "label": "Training experience",
-     "type": "single",
+     "type": "picker-single",
      "required": true,
      "options": [
       "New to exercise",
       "Some experience — under 1 year consistent",
       "1–3 years consistent",
       "3+ years consistent",
-      "Former athlete / advanced background",
+      "Former athlete / advanced background"
+     ],
+     "moreOptions": [
       "Returning after a long layoff"
-     ]
+     ],
+     "pickerNoun": "options"
     },
     {
      "id": "commitScore",
@@ -832,16 +844,19 @@ const WIZARD_TEMPLATE = {
     {
      "id": "realityFreq",
      "label": "Agreed weekly frequency from the Reality Check",
-     "type": "single",
+     "type": "picker-single",
      "required": true,
      "options": [
       "1× per week",
       "2× per week",
       "3× per week",
       "4× per week",
-      "5+× per week",
       "Not yet agreed"
-     ]
+     ],
+     "moreOptions": [
+      "5+× per week"
+     ],
+     "pickerNoun": "options"
     }
    ],
    "advanced": [
@@ -1058,16 +1073,19 @@ const WIZARD_TEMPLATE = {
     {
      "id": "sleepHours",
      "label": "Typical sleep per night",
-     "type": "single",
+     "type": "picker-single",
      "required": true,
      "options": [
       "Under 5 hours",
       "5–6 hours",
       "6–7 hours",
       "7–8 hours",
-      "8+ hours",
+      "8+ hours"
+     ],
+     "moreOptions": [
       "Highly variable"
-     ]
+     ],
+     "pickerNoun": "options"
     },
     {
      "id": "sleepQuality",
@@ -1103,20 +1121,6 @@ const WIZARD_TEMPLATE = {
       "8",
       "9",
       "10"
-     ]
-    },
-    {
-     "id": "stepsDaily",
-     "label": "Typical daily steps (as reported or from their device)",
-     "type": "single",
-     "required": false,
-     "options": [
-      "Under 3,000",
-      "3,000–5,000",
-      "5,000–7,500",
-      "7,500–10,000",
-      "10,000+",
-      "Unknown"
      ]
     },
     {
@@ -1412,6 +1416,20 @@ const WIZARD_TEMPLATE = {
       "9",
       "10"
      ]
+    },
+    {
+     "id": "stepsDaily",
+     "label": "Typical daily steps (as reported or from their device)",
+     "type": "single",
+     "required": false,
+     "options": [
+      "Under 3,000",
+      "3,000–5,000",
+      "5,000–7,500",
+      "7,500–10,000",
+      "10,000+",
+      "Unknown"
+     ]
     }
    ]
   },
@@ -1463,19 +1481,6 @@ const WIZARD_TEMPLATE = {
      "type": "numeric",
      "unit": "cm",
      "required": false
-    },
-    {
-     "id": "bodyCompMethod",
-     "label": "Body composition method used",
-     "type": "single",
-     "required": false,
-     "options": [
-      "Not measured today",
-      "Bioimpedance (InBody / BIA scale)",
-      "Skinfold calipers",
-      "Circumferences only",
-      "Client's own recent scan — recorded as reported"
-     ]
     }
    ],
    "advanced": [
@@ -1566,6 +1571,19 @@ const WIZARD_TEMPLATE = {
       "No — consent declined",
       "No — deferred to Session 1"
      ]
+    },
+    {
+     "id": "bodyCompMethod",
+     "label": "Body composition method used",
+     "type": "single",
+     "required": false,
+     "options": [
+      "Not measured today",
+      "Bioimpedance (InBody / BIA scale)",
+      "Skinfold calipers",
+      "Circumferences only",
+      "Client's own recent scan — recorded as reported"
+     ]
     }
    ]
   },
@@ -1580,30 +1598,36 @@ const WIZARD_TEMPLATE = {
     {
      "id": "postShoulders",
      "label": "Shoulders",
-     "type": "single",
+     "type": "picker-single",
      "required": false,
      "options": [
       "Level and neutral",
       "Rounded forward",
       "One side elevated",
       "One side depressed",
-      "Not observed",
+      "Not observed"
+     ],
+     "moreOptions": [
       "Skipped — reason in notes"
-     ]
+     ],
+     "pickerNoun": "options"
     },
     {
      "id": "postPelvis",
      "label": "Pelvis / lower back",
-     "type": "single",
+     "type": "picker-single",
      "required": false,
      "options": [
       "Neutral",
       "Anterior tilt presentation",
       "Posterior tilt presentation",
       "Lateral tilt (one side higher)",
-      "Not observed",
+      "Not observed"
+     ],
+     "moreOptions": [
       "Skipped — reason in notes"
-     ]
+     ],
+     "pickerNoun": "options"
     },
     {
      "id": "mobAnkleGrade",
@@ -1620,18 +1644,6 @@ const WIZARD_TEMPLATE = {
     {
      "id": "mobShoulderFlex",
      "label": "Shoulder flexion (arm overhead, ribs controlled)",
-     "type": "lr",
-     "required": false,
-     "options": [
-      "Pass",
-      "Limited",
-      "Pain — stop & note",
-      "Not tested"
-     ]
-    },
-    {
-     "id": "mobHamstring",
-     "label": "Hamstring length (active straight-leg raise)",
      "type": "lr",
      "required": false,
      "options": [
@@ -1848,6 +1860,18 @@ const WIZARD_TEMPLATE = {
      "label": "Thoracic / shoulder / hamstring notes",
      "type": "textarea",
      "required": false
+    },
+    {
+     "id": "mobHamstring",
+     "label": "Hamstring length (active straight-leg raise)",
+     "type": "lr",
+     "required": false,
+     "options": [
+      "Pass",
+      "Limited",
+      "Pain — stop & note",
+      "Not tested"
+     ]
     }
    ]
   },
@@ -2284,10 +2308,10 @@ const WIZARD_TEMPLATE = {
       "Push-up test",
       "Cardio protocol result",
       "Waist circumference",
-      "Single-leg balance (sec)",
-      "Ankle knee-to-wall (cm)"
+      "Single-leg balance (sec)"
      ],
      "moreOptions": [
+      "Ankle knee-to-wall (cm)",
       "Plank hold",
       "Weight / body composition",
       "Hill / walk test (time)",
@@ -2536,9 +2560,9 @@ const WIZARD_TEMPLATE = {
   {
    "n": 15,
    "id": "session-setup",
-   "section": "Session Builder",
+   "section": "Training Core",
    "title": "Session Setup",
-   "purpose": "The frame for today's session: focus, length, readiness, and what's in the room.",
+   "purpose": "The frame for today's session: focus, length, and readiness. In an FC this builder is a prescription sketch drawn from the movement snapshot; the full session build runs at Session 1.",
    "image": "img/stage-6.jpg",
    "fields": [
     {
@@ -2550,11 +2574,11 @@ const WIZARD_TEMPLATE = {
       "Full body",
       "Lower body emphasis",
       "Upper body emphasis",
-      "Conditioning emphasis",
-      "Mobility / recovery session",
-      "Assessment / re-test session"
+      "Mobility / recovery session"
      ],
      "moreOptions": [
+      "Conditioning emphasis",
+      "Assessment / re-test session",
       "Squat pattern day",
       "Hinge pattern day",
       "Push emphasis",
@@ -2586,7 +2610,9 @@ const WIZARD_TEMPLATE = {
       "Red — mobility / recovery session instead"
      ],
      "hint": "A red day is a programming decision, not a failure. Record it and build the recovery session."
-    },
+    }
+   ],
+   "advanced": [
     {
      "id": "sessionEquip",
      "label": "Equipment available",
@@ -2609,36 +2635,19 @@ const WIZARD_TEMPLATE = {
      ],
      "pickerNoun": "equipment"
     }
-   ],
-   "advanced": []
+   ]
   },
   {
    "n": 16,
    "id": "warmup",
-   "section": "Session Builder",
-   "title": "Warm-Up & Priming",
-   "purpose": "Breathe, raise the temperature, move every joint the session will load, then ramp toward the main lift.",
+   "section": "Training Core",
+   "title": "Warm-Up — RAMP",
+   "purpose": "RAMP structure: Raise the temperature, Activate the muscles the session loads, Mobilise the joints it uses, then Potentiate with ramp-up sets toward the first lift.",
    "image": "img/stage-4.jpg",
    "fields": [
     {
-     "id": "primeBreathing",
-     "label": "Breathing / downshift drill",
-     "type": "picker-multi",
-     "required": false,
-     "options": [
-      "90/90 supine breathing (feet on wall/box)",
-      "Box breathing 4-4-4-4",
-      "None today"
-     ],
-     "moreOptions": [
-      "Crocodile breathing (prone)",
-      "Hook-lying breathing with reach"
-     ],
-     "pickerNoun": "breathing drills"
-    },
-    {
      "id": "warmGenChoice",
-     "label": "General aerobic warm-up",
+     "label": "Raise — general aerobic warm-up",
      "type": "picker-single",
      "required": true,
      "options": [
@@ -2670,17 +2679,17 @@ const WIZARD_TEMPLATE = {
     },
     {
      "id": "warmDynMobility",
-     "label": "Dynamic mobility menu (select all used)",
+     "label": "Activate & Mobilise — dynamic mobility (select all used)",
      "type": "picker-multi",
      "required": false,
      "options": [
       "Leg swings — front to back",
       "Inchworm",
       "World's Greatest Stretch",
-      "90/90 hip switches",
-      "Cat-cow (dynamic)"
+      "90/90 hip switches"
      ],
      "moreOptions": [
+      "Cat-cow (dynamic)",
       "Leg swings — lateral",
       "Walking lunge with rotation",
       "Open-the-gate / close-the-gate",
@@ -2693,7 +2702,7 @@ const WIZARD_TEMPLATE = {
     },
     {
      "id": "warmRamp",
-     "label": "Ramp-up set scheme for the main lift",
+     "label": "Potentiate — ramp-up sets for the first lift",
      "type": "single",
      "required": false,
      "options": [
@@ -2839,32 +2848,48 @@ const WIZARD_TEMPLATE = {
       "Row rehearsal (light)"
      ],
      "pickerNoun": "options"
+    },
+    {
+     "id": "primeBreathing",
+     "label": "Breathing / downshift drill",
+     "type": "picker-multi",
+     "required": false,
+     "options": [
+      "90/90 supine breathing (feet on wall/box)",
+      "Box breathing 4-4-4-4",
+      "None today"
+     ],
+     "moreOptions": [
+      "Crocodile breathing (prone)",
+      "Hook-lying breathing with reach"
+     ],
+     "pickerNoun": "breathing drills"
     }
    ]
   },
   {
    "n": 17,
    "id": "prestretch",
-   "section": "Session Builder",
-   "title": "Pre-Workout Stretching",
-   "purpose": "Dynamic by default before training. Static holds stay brief and targeted — the caution is built in.",
+   "section": "Training Core",
+   "title": "Active Stretching & Mobility",
+   "purpose": "Active range before training: dynamic movement and end-range control. Mobility is range you can use, not just range you have. Pain-free range only — stop on joint pain.",
    "image": "img/stage-4.jpg",
    "fields": [
     {
      "id": "preStretchMenu",
-     "label": "Dynamic stretches used, by body area (select all)",
+     "label": "Dynamic / active stretches used, by area (select all)",
      "type": "picker-multi",
      "required": false,
      "options": [
       "Ankles — rocks & circles",
-      "Hamstrings — dynamic leg swings / inchworm reaches",
       "Hip flexors — dynamic lunge reach",
       "Hips — 90/90 switches & open-gate",
-      "Thoracic — quadruped rotations",
-      "None today"
+      "Thoracic — quadruped rotations"
      ],
      "hint": "Neck work: gentle dynamic range only, symptom-free. Stop for pain, dizziness, or any neurological symptoms and record it on Step 4 (Red Flags).",
      "moreOptions": [
+      "Hamstrings — dynamic leg swings / inchworm reaches",
+      "None today",
       "Calves — dynamic wall stretch",
       "Glutes — dynamic figure-4 walk",
       "Chest / shoulders — dynamic doorframe openers",
@@ -2872,6 +2897,18 @@ const WIZARD_TEMPLATE = {
       "Wrists — dynamic rocks"
      ],
      "pickerNoun": "stretches"
+    },
+    {
+     "id": "activeStretchMode",
+     "label": "End-range control work today",
+     "type": "single",
+     "required": false,
+     "options": [
+      "CARs-style joint circles — slow, full available range",
+      "End-range isometric holds — contract at the edge of range",
+      "Loaded mobility — strength through the full range",
+      "None today — dynamic work only"
+     ]
     },
     {
      "id": "preStretchStatic",
@@ -2897,9 +2934,100 @@ const WIZARD_TEMPLATE = {
   },
   {
    "n": 18,
+   "id": "functional",
+   "section": "Training Core",
+   "title": "Functional Training — Movement Patterns",
+   "purpose": "The patterns daily life loads — squat, hinge, push, pull, step, carry, rotate. The starting tier is chosen from the movement observed today and adjusted with coaching feedback. Tier 1 Foundation: supported and controlled. Tier 2 Build: free and unilateral. Tier 3 Challenge: loaded, offset or reactive. In an FC, demonstrate one pattern; the full block is Session 1 work.",
+   "image": "img/functional.jpg",
+   "fields": [
+    {
+     "id": "funcLowerPattern",
+     "label": "Squat & hinge — tier today",
+     "type": "single",
+     "required": false,
+     "options": [
+      "Tier 1 — Box squat + dowel hinge (supported)",
+      "Tier 2 — Goblet squat + kettlebell deadlift",
+      "Tier 3 — Barbell squat (loaded) + trap-bar deadlift (heavy)"
+     ]
+    },
+    {
+     "id": "funcUpperPattern",
+     "label": "Push & pull — tier today",
+     "type": "single",
+     "required": false,
+     "options": [
+      "Tier 1 — Elevated push-up + band row",
+      "Tier 2 — Push-up / floor press + dumbbell row",
+      "Tier 3 — Loaded press + weighted pull-up progression"
+     ]
+    },
+    {
+     "id": "funcLungeCarry",
+     "label": "Step, lunge & carry — tier today",
+     "type": "single",
+     "required": false,
+     "options": [
+      "Tier 1 — Supported split squat + light farmer carry",
+      "Tier 2 — Reverse lunge + suitcase (offset) carry",
+      "Tier 3 — Loaded walking lunge + heavy offset carry"
+     ]
+    },
+    {
+     "id": "funcRotateGround",
+     "label": "Rotation & ground work — tier today",
+     "type": "single",
+     "required": false,
+     "options": [
+      "Tier 1 — Dead bug (feet-down) + standing Pallof press",
+      "Tier 2 — Half-kneeling chop & lift + get-up halves",
+      "Tier 3 — Full get-up + medicine-ball rotational throw"
+     ]
+    },
+    {
+     "id": "funcDial",
+     "label": "Progress today by changing one dial",
+     "type": "single",
+     "required": false,
+     "options": [
+      "Load — same pattern, heavier or lighter",
+      "Complexity — a harder variation of the same pattern",
+      "Tempo — slower, paused, or faster reps",
+      "Stability — a less stable base or an offset load"
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "id": "coreChoices",
+     "label": "Core exercises selected (select all)",
+     "type": "picker-multi",
+     "required": false,
+     "options": [
+      "Dead bug (anti-extension)",
+      "Forearm plank (anti-extension)",
+      "Pallof press (anti-rotation)",
+      "Side plank (anti-lateral flexion)",
+      "Suitcase carry (anti-lateral flexion)"
+     ],
+     "moreOptions": [
+      "Body saw (anti-extension)",
+      "Half-kneeling cable hold (anti-rotation)",
+      "Farmer carry (loaded carry)",
+      "Cable rotation (controlled rotation)",
+      "McGill curl-up (flexion, coached)",
+      "Stir-the-pot (advanced)",
+      "None today"
+     ],
+     "pickerNoun": "core exercises"
+    }
+   ]
+  },
+  {
+   "n": 19,
    "id": "main-lift",
-   "section": "Session Builder",
-   "title": "Main Lift — Strength & Power",
+   "section": "Training Core",
+   "title": "Resistance — Main Strength Lift",
    "purpose": "One primary pattern, one exercise, one scheme. The full exercise library is under More options.",
    "image": "img/stage-6.jpg",
    "fields": [
@@ -2912,10 +3040,10 @@ const WIZARD_TEMPLATE = {
       "Squat",
       "Hinge",
       "Horizontal push",
-      "Vertical push",
       "Horizontal pull"
      ],
      "moreOptions": [
+      "Vertical push",
       "Vertical pull",
       "Power (jump / throw / Olympic derivative)",
       "Unilateral lower body"
@@ -2930,12 +3058,12 @@ const WIZARD_TEMPLATE = {
      "options": [
       "Goblet squat",
       "Trap-bar deadlift",
-      "Romanian deadlift",
       "Bench press",
-      "Leg press",
       "Barbell row"
      ],
      "moreOptions": [
+      "Romanian deadlift",
+      "Leg press",
       "Back squat",
       "Front squat",
       "Safety-bar squat",
@@ -2967,12 +3095,12 @@ const WIZARD_TEMPLATE = {
      "required": true,
      "options": [
       "3 × 8",
-      "4 × 6",
       "5 × 5",
-      "3 × 10",
+      "4 × 6",
       "Top set + 2 back-off sets"
      ],
      "moreOptions": [
+      "3 × 10",
       "4 × 8",
       "Cluster sets (intra-set rest)",
       "EMOM × 10 (power / skill)",
@@ -3059,11 +3187,11 @@ const WIZARD_TEMPLATE = {
    ]
   },
   {
-   "n": 19,
+   "n": 20,
    "id": "accessory",
-   "section": "Session Builder",
-   "title": "Accessory, Conditioning & Core",
-   "purpose": "The supporting work: weak links, conditioning matched to the day, and trunk work by function.",
+   "section": "Training Core",
+   "title": "Bodybuilding — Accessories",
+   "purpose": "Hard sets close to failure, counted per muscle across the week — track the count and adjust to the client's response and recovery; beginners start at the low end.",
    "image": "img/stage-6.jpg",
    "fields": [
     {
@@ -3073,13 +3201,13 @@ const WIZARD_TEMPLATE = {
      "required": false,
      "options": [
       "Split squat / Bulgarian split squat",
-      "Romanian deadlift (light)",
-      "Step-up",
       "Hip thrust / glute bridge (loaded)",
       "Face pull",
       "Lateral raise"
      ],
      "moreOptions": [
+      "Romanian deadlift (light)",
+      "Step-up",
       "Leg extension",
       "Leg curl (machine or slider)",
       "Cable fly / pec deck",
@@ -3103,72 +3231,27 @@ const WIZARD_TEMPLATE = {
      "options": [
       "3 × 10–15",
       "3 × 8–10",
-      "2 × 10–12",
       "Superset pairs (antagonist)",
       "Circuit of 3, × 3 rounds"
      ],
      "moreOptions": [
+      "2 × 10–12",
       "2 × 15–20 (pump / joint-friendly)",
       "Myo-rep style finisher (experienced)"
      ],
      "pickerNoun": "schemes"
     },
     {
-     "id": "condFormat",
-     "label": "Conditioning format",
-     "type": "picker-single",
-     "required": false,
-     "options": [
-      "Steady Zone 2 (20–40 min)",
-      "Intervals 30 sec on / 30 sec off",
-      "EMOM finisher (8–12 min)",
-      "None today"
-     ],
-     "moreOptions": [
-      "Intervals 1:1 work : rest",
-      "Intervals 2:1 rest : work (hard day)",
-      "Tabata-style 20 / 10 × 8",
-      "AMRAP finisher (time-capped)",
-      "Tempo intervals (comfortably hard repeats)"
-     ],
-     "pickerNoun": "options"
-    },
-    {
-     "id": "condDuration",
-     "label": "Conditioning duration",
+     "id": "bbTechnique",
+     "label": "Accessory technique today",
      "type": "single",
      "required": false,
      "options": [
-      "5 minutes (finisher)",
-      "8–10 minutes",
-      "12–15 minutes",
-      "20 minutes",
-      "30+ minutes (conditioning day)",
-      "Skipped — readiness or time"
+      "Straight sets — full range, controlled tempo",
+      "Lengthened-partial finisher — last set in the stretched position",
+      "Myo-reps — one activation set, then short-rest mini-sets",
+      "Cluster sets — short rests inside the set (advanced)"
      ]
-    },
-    {
-     "id": "coreChoices",
-     "label": "Core exercises selected (select all)",
-     "type": "picker-multi",
-     "required": false,
-     "options": [
-      "Dead bug (anti-extension)",
-      "Forearm plank (anti-extension)",
-      "Pallof press (anti-rotation)",
-      "Side plank (anti-lateral flexion)",
-      "Suitcase carry (anti-lateral flexion)"
-     ],
-     "moreOptions": [
-      "Body saw (anti-extension)",
-      "Half-kneeling cable hold (anti-rotation)",
-      "Farmer carry (loaded carry)",
-      "Cable rotation (controlled rotation)",
-      "McGill curl-up (flexion, coached)",
-      "Stir-the-pot (advanced)",
-      "None today"
-     ],
-     "pickerNoun": "core exercises"
     }
    ],
    "advanced": [
@@ -3277,14 +3360,58 @@ const WIZARD_TEMPLATE = {
      "label": "Core notes",
      "type": "textarea",
      "required": false
+    },
+    {
+     "id": "bfrScreen",
+     "label": "Blood-flow restriction (advanced, supervised only) — screen first, clearance where any apply: clot/DVT history or high thrombosis risk, clotting disorders, uncontrolled blood pressure, pregnancy, vascular disease, limb malignancy, recent vascular surgery, or open wounds on the limb; pressure only from measured limb occlusion",
+     "type": "single",
+     "required": false,
+     "options": [
+      "Not used",
+      "Used — screened clear, clearance obtained where required, supervised, pressure from measured limb occlusion"
+     ]
+    },
+    {
+     "id": "condFormat",
+     "label": "Conditioning format",
+     "type": "picker-single",
+     "required": false,
+     "options": [
+      "Steady Zone 2 (20–40 min)",
+      "Intervals 30 sec on / 30 sec off",
+      "EMOM finisher (8–12 min)",
+      "None today"
+     ],
+     "moreOptions": [
+      "Intervals 1:1 work : rest",
+      "Intervals 2:1 rest : work (hard day)",
+      "Tabata-style 20 / 10 × 8",
+      "AMRAP finisher (time-capped)",
+      "Tempo intervals (comfortably hard repeats)"
+     ],
+     "pickerNoun": "options"
+    },
+    {
+     "id": "condDuration",
+     "label": "Conditioning duration",
+     "type": "single",
+     "required": false,
+     "options": [
+      "5 minutes (finisher)",
+      "8–10 minutes",
+      "12–15 minutes",
+      "20 minutes",
+      "30+ minutes (conditioning day)",
+      "Skipped — readiness or time"
+     ]
     }
    ]
   },
   {
-   "n": 20,
+   "n": 21,
    "id": "cooldown",
-   "section": "Session Builder",
-   "title": "Cool-Down & Recovery Check",
+   "section": "Training Core",
+   "title": "Cool-Down & Down-Regulation",
    "purpose": "Bring the system down, check how they feel, and agree the recovery actions. Recovery starts here.",
    "image": "img/stage-4.jpg",
    "fields": [
@@ -3435,11 +3562,11 @@ const WIZARD_TEMPLATE = {
    ]
   },
   {
-   "n": 21,
+   "n": 22,
    "id": "poststretch",
-   "section": "Session Builder",
-   "title": "Post-Workout Stretching",
-   "purpose": "Now static work belongs: after training, held long enough to matter, targeted at what the session loaded.",
+   "section": "Training Core",
+   "title": "Passive Stretching — Static & PNF",
+   "purpose": "Now static work belongs: after training, while tissue is warm. Dose per ACSM guidance: 10–30 second holds, 2–4 rounds, about 60 seconds total per muscle. PNF contract-relax sits in Add detail — as effective as static for range, and never a pre-workout tool.",
    "image": "img/stage-4.jpg",
    "fields": [
     {
@@ -3449,14 +3576,14 @@ const WIZARD_TEMPLATE = {
      "required": false,
      "options": [
       "Calves — wall stretch",
-      "Hamstrings — supine strap stretch",
       "Hip flexors — half-kneeling stretch",
       "Glutes / piriformis — figure-4",
-      "Chest / pecs — doorframe stretch",
-      "None today"
+      "Chest / pecs — doorframe stretch"
      ],
      "hint": "Neck work: gentle, symptom-free only. Stop for pain, dizziness, or any neurological symptoms and record it on Step 4 (Red Flags).",
      "moreOptions": [
+      "Hamstrings — supine strap stretch",
+      "None today",
       "Quads — standing / side-lying stretch",
       "Adductors — wide-stance fold / rockback",
       "Lats — kneeling reach stretch",
@@ -3475,9 +3602,9 @@ const WIZARD_TEMPLATE = {
      "options": [
       "20 seconds × 1",
       "30 seconds × 1",
-      "30 seconds × 2",
-      "45–60 seconds × 1",
-      "60 seconds × 2 (priority areas)"
+      "30 seconds × 2 (≈60 sec total)",
+      "20 seconds × 3 (≈60 sec total)",
+      "45 seconds × 1 — one priority area"
      ]
     },
     {
@@ -3489,10 +3616,10 @@ const WIZARD_TEMPLATE = {
       "Foam roll — quads",
       "Foam roll — calves",
       "Foam roll — thoracic spine",
-      "Ball — glutes",
       "None today"
      ],
      "moreOptions": [
+      "Ball — glutes",
       "Foam roll — lats",
       "Ball — feet",
       "Ball — pecs / shoulders"
@@ -3538,7 +3665,7 @@ const WIZARD_TEMPLATE = {
    ]
   },
   {
-   "n": 22,
+   "n": 23,
    "id": "goal-architecture",
    "section": "Plan & Close",
    "title": "Goal Architecture",
@@ -3599,7 +3726,7 @@ const WIZARD_TEMPLATE = {
    ]
   },
   {
-   "n": 23,
+   "n": 24,
    "id": "prescription",
    "section": "Plan & Close",
    "title": "Prescription & The Decision",
@@ -3703,7 +3830,7 @@ const WIZARD_TEMPLATE = {
    ]
   },
   {
-   "n": 24,
+   "n": 25,
    "id": "follow-up",
    "section": "Plan & Close",
    "title": "Follow-Up, Summary & Close-Out",
@@ -3713,16 +3840,19 @@ const WIZARD_TEMPLATE = {
     {
      "id": "followupPlan",
      "label": "Follow-up plan",
-     "type": "single",
+     "type": "picker-single",
      "required": true,
      "options": [
       "First sessions booked — no follow-up needed",
       "48-hour follow-up set (specific question)",
       "Partner conversation — call set before they left",
       "7-day follow-up set",
-      "Long-term list — occasional check-ins",
+      "Long-term list — occasional check-ins"
+     ],
+     "moreOptions": [
       "No follow-up requested by client"
-     ]
+     ],
+     "pickerNoun": "options"
     },
     {
      "id": "retestDate",

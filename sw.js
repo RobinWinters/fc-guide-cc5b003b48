@@ -1,8 +1,8 @@
 'use strict';
 // Upgrade from live-fit-fc-static-v2; activation removes earlier app caches.
 // V13: Anatomy redo (smooth figure, mobile-first layout) + Mega Wizard.
-const CACHE = 'live-fit-fc-static-v14';
-const FILES = ['index.html','styles.css','content.js','app.js','db.js','clients.js','sync.js','plans.js','anatomy.js','anatomy-ui.js','diagrams.js','diagrams-ui.js','wizard.html','wizard.css','wizard-template.js','wizard.js','img/anatomy-front.svg','img/anatomy-back.svg','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','img/start.jpg','img/stage-1.jpg','img/stage-2.jpg','img/stage-3.jpg','img/stage-4.jpg','img/stage-5.jpg','img/stage-6.jpg','img/stage-7.jpg','img/stage-8.jpg'];
+const CACHE = 'live-fit-fc-static-v15';
+const FILES = ['index.html','styles.css','content.js','app.js','db.js','clients.js','sync.js','plans.js','anatomy.js','anatomy-ui.js','diagrams.js','diagrams-ui.js','wizard.html','wizard.css','wizard-template.js','wizard.js','img/anatomy-front.svg','img/anatomy-back.svg','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','img/start.jpg','img/stage-1.jpg','img/stage-2.jpg','img/stage-3.jpg','img/stage-4.jpg','img/stage-5.jpg','img/stage-6.jpg','img/stage-7.jpg','img/stage-8.jpg','img/functional.jpg'];
 const assets = FILES.map(file => new URL(file, self.registration.scope).href);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(assets)).then(() => self.skipWaiting()));

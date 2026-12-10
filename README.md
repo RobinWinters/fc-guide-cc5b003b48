@@ -31,6 +31,9 @@ All nine assets are downloaded Pexels stock photographs, not generated plates. T
 | img/stage-6.jpg | https://www.pexels.com/photo/dumbbell-rack-in-modern-gym-interior-31012863/ | https://images.pexels.com/photos/31012863/pexels-photo-31012863.jpeg?auto=compress&cs=tinysrgb&w=1400 | Pexels License | 205822 |
 | img/stage-7.jpg | https://www.pexels.com/photo/a-close-up-of-a-handshake-7693159/ | https://images.pexels.com/photos/7693159/pexels-photo-7693159.jpeg?auto=compress&cs=tinysrgb&w=1400 | Pexels License | 82602 |
 | img/stage-8.jpg | https://www.pexels.com/photo/close-up-shot-of-a-person-writing-on-a-notebook-6143818/ | https://images.pexels.com/photos/6143818/pexels-photo-6143818.jpeg?auto=compress&cs=tinysrgb&w=1400 | Pexels License | 51125 |
+| img/functional.jpg | https://www.pexels.com/photo/woman-squatting-and-holding-kettlebell-18986398/ | https://images.pexels.com/photos/18986398/pexels-photo-18986398.jpeg?auto=compress&cs=tinysrgb&w=1400 | Pexels License | 104776 |
+
+Tenth asset (added 2026-12-10 for the Mega Wizard v3 Functional Training screen): a kettlebell squat photograph by Franklin Santillan A. on Pexels, processed the same way (grayscale JPEG, quality 70, 1400px wide). Illustrative stock subject, not a Live Fit client.
 
 ## Source fidelity and choices
 
